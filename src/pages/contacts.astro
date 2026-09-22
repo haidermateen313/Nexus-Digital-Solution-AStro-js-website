@@ -1,44 +1,10 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 ---
-<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Contact Us — Nexus Digital Solutions</title>
-<!-- Tailwind CSS v3 CDN with Forms and Container Queries plugins -->
-<!-- Google Fonts: Plus Jakarta Sans & Inter -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-<!-- Lucide Icons -->
+<BaseLayout title="Contact Nexus Digital Solutions | Get a Free Consultation" description="Contact Nexus Digital Solutions to start your next web development, app development, or AI automation project. Get a free consultation today." schemaType="WebPage" bodyClass="font-sans text-slate-800 bg-white antialiased selection:bg-brand-orange selection:text-white">
 <script is:inline src="https://unpkg.com/lucide@latest"></script>
-<!-- Tailwind Configuration -->
-<script is:inline>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              orange: '#FF5400',
-              'orange-hover': '#E04800',
-              dark: '#0B0F17',
-              navy: '#0E1726',
-              accent: '#6366F1'
-            }
-          },
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
-          },
-          boxShadow: {
-            'glow-orange': '0 0 25px -5px rgba(255, 84, 0, 0.4)',
-            'card-subtle': '0 4px 20px -2px rgba(0, 0, 0, 0.05)'
-          }
-        }
-      }
-    }
-</script>
+
 <style data-purpose="custom-layout">
     .bg-tech-glow {
       background: radial-gradient(circle at 85% 15%, rgba(255, 84, 0, 0.08) 0%, transparent 60%),
@@ -68,10 +34,10 @@ import { Image } from 'astro:assets';
       animation: floatSubtle 6s ease-in-out infinite;
     }
 </style>
-</head>
-<body class="font-sans text-slate-800 bg-white antialiased selection:bg-brand-orange selection:text-white">
+<style class="">@keyframes float3d { 0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); } 50% { transform: translateY(-16px) rotateX(4deg) rotateY(-5deg); } }</style>
+
 <!-- BEGIN: MainHeader -->
-<Header />
+
 <!-- END: MainHeader -->
 
 <main>
@@ -804,7 +770,7 @@ MAIN BOULEVARD
             </p>
 </div>
 <div class="shrink-0">
-<a class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-glow-orange hover:scale-105 transition-all duration-200 btn-shimmer" href="#contact-form">
+<a class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-glow-orange hover:scale-105 transition-all duration-200 btn-shimmer" href="https://wa.me/923114449537" target="_blank">
 <span class="">Get a Free Consultation</span>
 <svg class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 </a>
@@ -816,7 +782,7 @@ MAIN BOULEVARD
 </main>
 
 <!-- BEGIN: MainFooter -->
-<Footer />
+
 <!-- END: MainFooter -->
 
 <!-- BEGIN: InteractiveScripts -->
@@ -1063,8 +1029,4 @@ MAIN BOULEVARD
     }
 </script>
 
-
-
-
-
-</body></html>
+</BaseLayout>

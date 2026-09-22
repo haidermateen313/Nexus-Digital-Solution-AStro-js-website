@@ -1,0 +1,91 @@
+---
+export interface Props {
+  schemaType?: 'Organization' | 'WebPage' | 'Service';
+  title?: string;
+  description?: string;
+  serviceType?: string;
+  url?: string;
+}
+
+const { 
+  schemaType = 'WebPage', 
+  title = 'Nexus Digital Solutions', 
+  description = 'Digital solutions, web development, and AI automation agency.', 
+  serviceType,
+  url = Astro.url.href
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.origin : 'https://nexusdigitalsolutions.com';
+
+const baseOrganization = {
+  "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
+  "name": "Nexus Digital Solutions",
+  "url": siteUrl,
+  "logo": {
+    "@type": "ImageObject",
+    "url": `${siteUrl}/favicon.ico`
+  },
+  "description": "Empowering modern organizations through smart full-stack engineering, bespoke AI integrations, and targeted multi-channel growth systems.",
+  "sameAs": []
+};
+
+const baseWebSite = {
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  "url": siteUrl,
+  "name": "Nexus Digital Solutions",
+  "publisher": {
+    "@id": `${siteUrl}/#organization`
+  }
+};
+
+let schemaData: any = {};
+
+if (schemaType === 'Organization') {
+  schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      baseOrganization,
+      baseWebSite,
+      {
+        "@type": "WebPage",
+        "@id": `${url}/#webpage`,
+        "url": url,
+        "name": title,
+        "description": description,
+        "isPartOf": {
+          "@id": `${siteUrl}/#website`
+        }
+      }
+    ]
+  };
+} else if (schemaType === 'Service') {
+  schemaData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": title,
+    "description": description,
+    "provider": {
+      "@id": `${siteUrl}/#organization`
+    },
+    "serviceType": serviceType || "Digital Service",
+    "mainEntityOfPage": {
+      "@id": `${url}/#webpage`
+    }
+  };
+} else {
+  schemaData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}/#webpage`,
+    "url": url,
+    "name": title,
+    "description": description,
+    "isPartOf": {
+      "@id": `${siteUrl}/#website`
+    }
+  };
+}
+---
+<script type="application/ld+json" set:html={JSON.stringify(schemaData)} />

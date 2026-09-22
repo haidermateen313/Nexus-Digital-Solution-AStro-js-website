@@ -1,41 +1,9 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 ---
-<!DOCTYPE html>
+<BaseLayout title="Our Work & Digital Projects | Nexus Digital Solutions" description="View our portfolio of digital projects, featuring custom web development, software solutions, and successful AI automation integrations." schemaType="WebPage" bodyClass="bg-white text-slate-800 font-sans antialiased overflow-x-hidden">
 
-<html lang="en" style=""><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Our Work - Nexus Digital Solutions</title>
-<!-- Tailwind CSS v3 with plugins -->
-<script is:inline>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              orange: '#FF5400',
-              'orange-hover': '#E04800',
-              dark: '#0B0F17',
-              surface: '#111622',
-              border: '#E2E8F0',
-              muted: '#64748B'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            handwriting: ['Caveat', 'cursive']
-          }
-        }
-      }
-    }
-  </script>
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style data-purpose="custom-typography">
     .font-handwriting {
       font-family: 'Caveat', cursive;
@@ -185,10 +153,9 @@ import { Image } from 'astro:assets';
       }
     }
   </style>
-</head>
-<body class="bg-white text-slate-800 font-sans antialiased overflow-x-hidden">
+
 <!-- BEGIN: MainHeader -->
-<Header />
+
 <!-- END: MainHeader -->
 <main>
 <!-- BEGIN: HeroSection -->
@@ -474,7 +441,7 @@ import { Image } from 'astro:assets';
 </div>
 <!-- Center Action Button -->
 <div class="lg:col-span-3 flex lg:justify-center">
-<a class="group inline-flex items-center px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-[#FF5400] hover:bg-[#e04a00] hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-200 hover:scale-[1.02] active:scale-95 shadow-lg shadow-orange-500/20" href="#contact">
+<a class="group inline-flex items-center px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-[#FF5400] hover:bg-[#e04a00] hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-200 hover:scale-[1.02] active:scale-95 shadow-lg shadow-orange-500/20" href="https://wa.me/923114449537" target="_blank">
               Start Your Project
               <span class="ml-2 transition-transform duration-200 group-hover:translate-x-1">→</span>
 </a>
@@ -556,7 +523,7 @@ import { Image } from 'astro:assets';
 <!-- END: ImpactStats -->
 </main>
 <!-- BEGIN: MainFooter -->
-<Footer />
+
 <!-- END: MainFooter -->
 <!-- BEGIN: CaseStudyModal -->
 <div aria-labelledby="modal-project-title" aria-modal="true" class="modal-hidden fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/60 backdrop-blur-md overflow-y-auto" id="case-study-modal" role="dialog">
@@ -972,4 +939,5 @@ import { Image } from 'astro:assets';
   });
 </script>
 <!-- END: CaseStudyModalScript -->
-</body></html>
+
+</BaseLayout>

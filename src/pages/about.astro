@@ -1,46 +1,9 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 ---
-<!DOCTYPE html>
+<BaseLayout title="About Nexus Digital Solutions | Digital Solutions Agency" description="We are a digital solutions agency focused on building, automating, and growing businesses through expert full-stack engineering and AI integration." schemaType="WebPage" bodyClass="bg-white text-slate-800 antialiased selection:bg-[#ff5e14] selection:text-white">
 
-<html lang="en" style=""><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>About Us - Nexus Digital Solutions</title>
-<!-- Tailwind CSS v3 with Plugins -->
-<!-- Font Awesome Icons -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind Custom Config -->
-<script is:inline>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#fff7ed',
-              100: '#ffedd5',
-              500: '#f97316',
-              600: '#ea580c',
-              dark: '#0B0F17'
-            },
-            primary: '#ff5e14',
-            'primary-dark': '#a93800'
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            handwritten: ['"Caveat"', 'cursive']
-          }
-        }
-      }
-    }
-  </script>
-<!-- Custom Typography & Global Styles -->
 <style data-purpose="typography">
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -51,7 +14,6 @@ import { Image } from 'astro:assets';
       font-family: 'Caveat', cursive;
     }
   </style>
-<!-- Custom Layout & Component Styles & Animation Choreography -->
 <style data-purpose="layout-decorations">
     /* Subtle glow and geometric decor */
     .glow-orange {
@@ -152,10 +114,9 @@ import { Image } from 'astro:assets';
       }
     }
   </style>
-</head>
-<body class="bg-white text-slate-800 antialiased selection:bg-[#ff5e14] selection:text-white">
+
 <!-- BEGIN: TopNavbar -->
-<Header />
+
 <!-- END: TopNavbar -->
 <main>
 <!-- BEGIN: AboutHeroSection -->
@@ -522,7 +483,7 @@ import { Image } from 'astro:assets';
 </div>
 <!-- Action Button & Contacts -->
 <div class="flex flex-col items-start lg:items-end gap-5">
-<a class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold tracking-wider uppercase shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#ff5e14]" href="#">
+<a class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold tracking-wider uppercase shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#ff5e14]" href="https://wa.me/923114449537" target="_blank">
                 Get a Free Consultation
                 <i class="fa-solid fa-arrow-right text-xs text-orange-400"></i>
 </a>
@@ -544,6 +505,7 @@ import { Image } from 'astro:assets';
 <!-- END: PreFooterBanner -->
 </main>
 <!-- BEGIN: MainFooter -->
-<Footer />
+
 <!-- END: MainFooter -->
-</body></html>
+
+</BaseLayout>

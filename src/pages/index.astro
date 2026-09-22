@@ -1,41 +1,9 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 ---
-<!DOCTYPE html>
+<BaseLayout title="Digital Solutions for Modern Businesses | Nexus Digital Solutions" description="Nexus Digital Solutions empowers businesses through custom web development, app development, AI automation, and targeted digital marketing growth systems." schemaType="Organization" bodyClass="bg-white text-slate-800 font-sans antialiased overflow-x-hidden">
 
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Nexus Digital Solutions - Build. Automate. Grow.</title>
-<!-- Tailwind CSS CDN with Plugins -->
-<!-- Google Fonts: Plus Jakarta Sans & Inter -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<!-- Font Awesome Icons -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
-<script is:inline>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              orange: '#f9570c',
-              'orange-hover': '#e04a04',
-              dark: '#0a0d14',
-              card: '#111622',
-              border: '#1f2937',
-            }
-          }
-        }
-      }
-    }
-  </script>
 <style data-purpose="custom-animations">
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
@@ -183,9 +151,10 @@ import { Image } from 'astro:assets';
     }
 
   </style>
-</head><body class="bg-white text-slate-800 font-sans antialiased overflow-x-hidden"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+
+<svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 <!-- BEGIN: NavigationBar -->
-<Header />
+
 <!-- END: NavigationBar -->
 <main id="home">
 <!-- BEGIN: HeroSection -->
@@ -209,7 +178,7 @@ import { Image } from 'astro:assets';
             </p>
 <!-- Buttons with Tactile Click & Glowing Hover -->
 <div class="hero-anim-4 flex flex-wrap items-center gap-4 pt-2">
-<a class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-base font-bold text-white bg-brand-orange hover:bg-brand-orange-hover active:scale-95 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all duration-200 group" href="#contact">
+<a class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-base font-bold text-white bg-brand-orange hover:bg-brand-orange-hover active:scale-95 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all duration-200 group" href="https://wa.me/923114449537" target="_blank">
 <span>Start Your Project</span>
 <i class="fa-solid fa-arrow-right text-sm transition-transform duration-200 group-hover:translate-x-1"></i>
 </a>
@@ -976,7 +945,7 @@ import { Image } from 'astro:assets';
           </h2>
 <p class="text-orange-100 text-sm mt-1">Tell us what you want to build, automate or grow.</p>
 </div>
-<a class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-bold text-white bg-slate-950 hover:bg-black active:scale-95 transition-all shadow-xl hover:shadow-2xl hover:scale-105 shrink-0 group" href="#contact">
+<a class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-bold text-white bg-slate-950 hover:bg-black active:scale-95 transition-all shadow-xl hover:shadow-2xl hover:scale-105 shrink-0 group" href="https://wa.me/923114449537" target="_blank">
 <span>Start Your Project</span>
 <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
 </a>
@@ -985,7 +954,7 @@ import { Image } from 'astro:assets';
 <!-- END: CallToActionOrangeBanner -->
 </main>
 <!-- BEGIN: MainFooter -->
-<Footer />
+
 <!-- END: MainFooter -->
 <!-- BEGIN: InteractiveScripts -->
 <script is:inline data-purpose="spotlight-hover">
@@ -1566,4 +1535,5 @@ import { Image } from 'astro:assets';
   });
 </script>
 <!-- END: CaseStudyModalScript -->
-</body></html>
+
+</BaseLayout>

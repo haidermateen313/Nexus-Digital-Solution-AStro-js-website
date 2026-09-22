@@ -1,15 +1,9 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 ---
-<!DOCTYPE html>
+<BaseLayout title="Digital Solutions to Build, Automate & Grow | Nexus Digital Solutions" description="Custom digital solutions tailored to modern businesses. Discover how our AI automation and custom software can streamline your workflows." schemaType="Service" bodyClass="bg-[#fafafa] text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-orange-500 selection:text-white">
 
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Nexus Digital Solutions - Smart Solutions for Modern Businesses</title>
-<!-- Tailwind CSS v3 with Plugins -->
 <style data-purpose="custom-decorations">
     .gradient-badge {
       background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(249, 115, 22, 0.05) 100%);
@@ -80,10 +74,9 @@ import { Image } from 'astro:assets';
       }
     }
   </style>
-</head>
-<body class="bg-[#fafafa] text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-orange-500 selection:text-white">
+
 <!-- BEGIN: MainHeader -->
-<Header />
+
 <!-- END: MainHeader -->
 <main>
 <!-- BEGIN: HeroSection -->
@@ -568,7 +561,7 @@ import { Image } from 'astro:assets';
               We combine technology, creativity and strategy to deliver solutions that make a tangible difference in conversions and growth.
             </p>
 <div class="pt-2">
-<a class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-medium px-6 py-3 rounded-full text-sm shadow-md shadow-orange-500/20 hover:shadow-orange-500/40 transition-all duration-300 transform hover:scale-[1.03] active:scale-95 group" href="#contact">
+<a class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-medium px-6 py-3 rounded-full text-sm shadow-md shadow-orange-500/20 hover:shadow-orange-500/40 transition-all duration-300 transform hover:scale-[1.03] active:scale-95 group" href="https://wa.me/923114449537" target="_blank">
 <span class="">Start Your Project</span>
 <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 </a>
@@ -687,7 +680,7 @@ import { Image } from 'astro:assets';
 <p class="text-orange-100 text-xs sm:text-sm mt-1">Tell us what you want to build, automate or grow.</p>
 </div>
 <div>
-<a class="inline-flex items-center gap-2.5 bg-slate-950 hover:bg-slate-900 text-white px-7 py-3 rounded-full text-sm font-bold shadow-lg shadow-black/20 hover:scale-105 active:scale-95 transition-all duration-300 group" href="#contact">
+<a class="inline-flex items-center gap-2.5 bg-slate-950 hover:bg-slate-900 text-white px-7 py-3 rounded-full text-sm font-bold shadow-lg shadow-black/20 hover:scale-105 active:scale-95 transition-all duration-300 group" href="https://wa.me/923114449537" target="_blank">
 <span class="">Start Your Project</span>
 <svg class="w-4 h-4 text-orange-400 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 </a>
@@ -697,6 +690,7 @@ import { Image } from 'astro:assets';
 <!-- END: BottomOrangeCTA -->
 </main>
 <!-- BEGIN: MainFooter -->
-<Footer />
+
 <!-- END: MainFooter -->
-</body></html>
+
+</BaseLayout>

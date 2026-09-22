@@ -1,50 +1,9 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 ---
-<!DOCTYPE html>
+<BaseLayout title="Web, App, AI & Digital Marketing Services | Nexus Digital Solutions" description="Explore our digital services including responsive web development, mobile app development, PWA, AI integration, SEO, and Meta/Google Ads." schemaType="Service" bodyClass="antialiased selection:bg-orange-500 selection:text-white">
 
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Services - Nexus Digital Solutions</title>
-<!-- Google Fonts: Inter, Plus Jakarta Sans & Caveat for the handwritten accent -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS CDN -->
-<!-- Tailwind Configuration -->
-<script is:inline>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              orange: '#FF5A1F',
-              'orange-hover': '#E04A12',
-              'orange-light': '#FFF5F0',
-              dark: '#0B0F17',
-              card: '#161C26',
-              gray: '#64748B',
-              border: '#E2E8F0',
-              surface: '#F8FAFC'
-            }
-          },
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-            handwriting: ['Caveat', 'cursive']
-          },
-          boxShadow: {
-            'glow': '0 20px 40px -15px rgba(255, 90, 31, 0.35)',
-            'card-soft': '0 4px 25px -4px rgba(0, 0, 0, 0.05)',
-            'card-hover': '0 20px 35px -10px rgba(255, 90, 31, 0.12), 0 10px 20px -5px rgba(0, 0, 0, 0.06)'
-          }
-        }
-      }
-    }
-  </script>
-<!-- Custom Typography & Micro-Animations -->
 <style data-purpose="typography">
     body {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -285,10 +244,9 @@ import { Image } from 'astro:assets';
       }
     }
 </style>
-</head>
-<body class="antialiased selection:bg-orange-500 selection:text-white">
+
 <!-- BEGIN: MainHeader -->
-<Header />
+
 <!-- END: MainHeader -->
 <main>
 <!-- BEGIN: HeroSection -->
@@ -663,7 +621,7 @@ import { Image } from 'astro:assets';
 <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
   Our team combines technology, creativity and strategy to deliver solutions that make a real difference.
 </p>
-<a class="btn-smooth-hover group inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-lg" href="#contact">
+<a class="btn-smooth-hover group inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-lg" href="https://wa.me/923114449537" target="_blank">
 <span>Start Your Project</span>
 <svg class="w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 </a>
@@ -805,7 +763,7 @@ import { Image } from 'astro:assets';
 </div>
 <!-- Banner Action & Trust Badges -->
 <div class="lg:col-span-5 flex flex-col lg:items-end">
-<a class="btn-smooth-hover group inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-lg hover:shadow-glow mb-4" href="#">
+<a class="btn-smooth-hover group inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-lg hover:shadow-glow mb-4" href="https://wa.me/923114449537" target="_blank">
 <span>Get a Free Consultation</span>
 <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 </a>
@@ -831,7 +789,7 @@ import { Image } from 'astro:assets';
 <!-- END: PreFooterCtaBanner -->
 </main>
 <!-- BEGIN: MainFooter -->
-<Footer />
+
 <!-- END: MainFooter -->
 <!-- BEGIN: InteractiveTabFilterScript -->
 <script is:inline data-purpose="services-tab-filter">
@@ -1096,4 +1054,4 @@ import { Image } from 'astro:assets';
 </script>
 <!-- END: Service Modal Logic -->
 
-</body></html>
+</BaseLayout>
