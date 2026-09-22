@@ -1,0 +1,1569 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+---
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Digital Solutions - Build. Automate. Grow.</title>
+<!-- Tailwind CSS CDN with Plugins -->
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<script is:inline>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#f9570c',
+              'orange-hover': '#e04a04',
+              dark: '#0a0d14',
+              card: '#111622',
+              border: '#1f2937',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-animations">
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.05); }
+    }
+    @keyframes heroFadeInUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes arrowPulse {
+      0%, 100% { transform: translateX(0); opacity: 0.4; }
+      50% { transform: translateX(4px); opacity: 0.9; }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .animate-glow {
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+    .animate-arrow {
+      animation: arrowPulse 2s ease-in-out infinite;
+    }
+    .hero-anim-1 { animation: heroFadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-anim-2 { animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards; }
+    .hero-anim-3 { animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.28s backwards; }
+    .hero-anim-4 { animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards; }
+    .hero-anim-5 { animation: heroFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.52s backwards; }
+
+    .card-hover-effect {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover-effect:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px -8px rgba(249, 87, 12, 0.08), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Glowing Spotlight Cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Light card spotlight effect */
+    .spotlight-card-light::before {
+      background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 94, 20, 0.08), transparent 60%);
+    }
+
+    /* Dark card cybernetic spotlight effect */
+    .spotlight-card-dark::before {
+      background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 94, 20, 0.18), rgba(255, 94, 20, 0.04) 40%, transparent 70%);
+      box-shadow: inset 0 0 0 1px rgba(255, 94, 20, 0.15);
+    }
+
+    .faq-content {
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      overflow: hidden;
+    }
+
+    .filter-btn.active {
+      background-color: #f9570c !important;
+      color: #ffffff !important;
+      border-color: #f9570c !important;
+      box-shadow: 0 4px 12px rgba(249, 87, 12, 0.28);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+      }
+      .animate-float, .animate-glow, .animate-arrow {
+        animation: none !important;
+        transform: none !important;
+      }
+      .spotlight-card::before {
+        display: none !important;
+      }
+    }
+  
+    /* Modal Animation Transition Styles */
+    #case-study-modal {
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+    }
+    #case-study-modal-container {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    #case-study-modal.modal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #case-study-modal.modal-hidden #case-study-modal-container {
+      transform: scale(0.95) translateY(12px);
+      opacity: 0;
+    }
+    #case-study-modal.modal-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #case-study-modal.modal-visible #case-study-modal-container {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Custom scrollbar for modal */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+  </style>
+</head><body class="bg-white text-slate-800 font-sans antialiased overflow-x-hidden"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<!-- BEGIN: NavigationBar -->
+<Header />
+<!-- END: NavigationBar -->
+<main id="home">
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden">
+<!-- Background Ambient Glow -->
+<div class="absolute top-10 right-1/4 w-96 h-96 bg-orange-100 rounded-full blur-3xl -z-10 opacity-70 pointer-events-none animate-pulse duration-[8000ms]"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Column Content with Staggered Entrance Animations -->
+<div class="lg:col-span-7 space-y-6">
+<div class="hero-anim-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/60 text-brand-orange text-xs font-bold tracking-wide uppercase shadow-sm hover:scale-105 transition-transform cursor-default">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-ping"></span>
+              NEXT-GEN DIGITAL SOLUTIONS
+            </div>
+<h1 class="hero-anim-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+              BUILD. AUTOMATE. <br/>
+<span class="text-brand-orange inline-block hover:scale-[1.02] transition-transform origin-left">GROW.</span>
+</h1>
+<p class="hero-anim-3 text-base sm:text-lg text-slate-600 max-w-xl font-normal leading-relaxed">
+              We build websites, apps and AI-powered solutions that help businesses grow.
+            </p>
+<!-- Buttons with Tactile Click & Glowing Hover -->
+<div class="hero-anim-4 flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-base font-bold text-white bg-brand-orange hover:bg-brand-orange-hover active:scale-95 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all duration-200 group" href="#contact">
+<span>Start Your Project</span>
+<i class="fa-solid fa-arrow-right text-sm transition-transform duration-200 group-hover:translate-x-1"></i>
+</a>
+<a class="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-brand-orange active:scale-95 hover:-translate-y-0.5 shadow-sm hover:shadow-md transition-all duration-200" href="#services">
+                View Services
+              </a>
+</div>
+<!-- Quick Tech Capabilities Ticker Bar with Smooth Hover Elevation on Feature Pills -->
+<div class="hero-anim-5 pt-8 border-t border-slate-100">
+<div class="flex flex-wrap items-center gap-y-3 gap-x-6 text-xs sm:text-sm font-semibold text-slate-600">
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-orange-50/80 hover:text-brand-orange hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-default border border-transparent hover:border-orange-200/50">
+<i class="fa-solid fa-code text-brand-orange transition-transform duration-300 group-hover:scale-110"></i> Web Development
+                </span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-orange-50/80 hover:text-brand-orange hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-default border border-transparent hover:border-orange-200/50">
+<i class="fa-solid fa-mobile-screen text-brand-orange"></i> App Development
+                </span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-orange-50/80 hover:text-brand-orange hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-default border border-transparent hover:border-orange-200/50">
+<i class="fa-solid fa-robot text-brand-orange"></i> AI Automation
+                </span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-orange-50/80 hover:text-brand-orange hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-default border border-transparent hover:border-orange-200/50">
+<i class="fa-solid fa-network-wired text-brand-orange"></i> AI Agent Integration
+                </span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-orange-50/80 hover:text-brand-orange hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-default border border-transparent hover:border-orange-200/50">
+<i class="fa-solid fa-bullhorn text-brand-orange"></i> Digital Marketing
+                </span>
+</div>
+</div>
+</div>
+<!-- Right Column: High-End Device Mockup Preview with Floating Animation -->
+<div class="lg:col-span-5 relative">
+<div class="absolute -inset-4 rounded-3xl blur-3xl opacity-60 -z-10 animate-glow pointer-events-none" style="background: radial-gradient(circle, rgba(249, 87, 12, 0.35) 0%, rgba(249, 87, 12, 0.15) 50%, transparent 75%); filter: blur(48px);"></div>
+<div class="relative flex items-center justify-center p-2">
+<img loading="eager" decoding="sync" fetchpriority="high" alt="Nexus AI Analytics 3D Laptop and Mobile Mockup" class="w-full max-w-xl h-auto object-contain hover:scale-105 transition-transform duration-500 animate-float" src="/images/premium_3d_hero_nobg.webp"/>
+</div></div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: OurServicesSection -->
+<section class="py-20 bg-slate-50/70 border-y border-slate-100" id="services">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<div>
+<span class="text-xs font-bold text-brand-orange uppercase tracking-wider">OUR SERVICES</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1 tracking-tight">
+              Everything You Need <br class="hidden sm:block"/>
+              to <span class="text-brand-orange">Grow</span> Digitally.
+            </h2>
+</div>
+<a class="mt-4 md:mt-0 inline-flex items-center gap-2 text-sm font-bold text-slate-700 hover:text-brand-orange group transition-colors" href="#services">
+<span>View All Services</span>
+<i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
+</a>
+</div>
+<!-- 2x4 Services Grid with Card Hover Lift (-translate-y-1.5), Icon Micro-Scale, Directional Arrow Slide -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Web Dev -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('web-development')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-16 h-16 sm:w-20 sm:h-20 text-brand-orange drop-shadow-md group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Web Development</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">Custom, responsive websites built for your business.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+<!-- Card 2: App Dev -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('app-development')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-16 h-16 sm:w-20 sm:h-20 text-brand-orange drop-shadow-md group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"></path></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">App Development</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">Modern mobile applications designed for real users.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+<!-- Card 3: AI Automation -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('ai-automation')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-16 h-16 rounded-2xl text-brand-orange drop-shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">AI Automation</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">Automate repetitive tasks with intelligent workflows.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+<!-- Card 4: AI Agent Integration -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('ai-agent-integration')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-16 h-16 rounded-2xl text-brand-orange drop-shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" /></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">AI Agent Integration</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">Smart AI agents for your website and applications.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+<!-- Card 5: SEO GEO AEO -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('seo')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-14 h-14 text-brand-orange drop-shadow-md group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" /></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">SEO • GEO • AEO</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">Improve visibility across search engines and AI search.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+<!-- Card 6: Paid Advertising -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('meta-ads')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-12 h-12 text-brand-orange drop-shadow-md transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Paid Advertising</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">Meta Ads &amp; TikTok Ads focused on the right audience.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+<!-- Card 7: Google Business Profile -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('google-profile')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-12 h-12 text-brand-orange drop-shadow-md transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Google Business Profile</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">Boost your local presence and get more customers.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+<!-- Card 8: Google Ads -->
+<div class="spotlight-card spotlight-card-light card-hover-effect bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-orange-300 shadow-sm flex flex-col justify-between group cursor-pointer transition-all duration-300" onclick="openServiceModal('google-ads')">
+<div>
+<div class="w-12 h-12 rounded-xl mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><svg class="w-14 h-14 text-brand-orange drop-shadow-md group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Google Ads</h3>
+<p class="text-sm text-slate-600 mt-2 leading-relaxed">High-performing ad campaigns to maximize your ROI.</p>
+</div>
+<div class="pt-6 flex justify-end">
+<span class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all duration-200">
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: OurServicesSection -->
+<!-- BEGIN: AISolutionsDarkSection -->
+<section class="py-24 bg-brand-dark text-white relative overflow-hidden" id="solutions">
+<!-- Ambient Luxury Glow Effects -->
+<div class="absolute -top-32 -left-32 w-[600px] h-[600px] bg-gradient-to-tr from-brand-orange/20 via-orange-600/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-32 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-brand-orange/15 via-cyan-500/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+<!-- Left Column: Agency Copy, CTA & 3 Rich Cards with 3D Icons -->
+<div class="lg:col-span-6 space-y-8">
+<div>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-brand-orange text-xs font-bold tracking-wider uppercase mb-4">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse"></span>
+          AI SOLUTIONS
+        </div>
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+          AI That Works <br class="hidden sm:block"/>
+          For Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-orange-400 to-amber-300">Business.</span>
+</h2>
+<p class="mt-4 text-base sm:text-lg text-slate-300 max-w-xl font-normal leading-relaxed">
+          From customer support to lead qualification and repetitive tasks, we build AI-powered systems that work around the clock.
+        </p>
+<div class="pt-4">
+<a class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold text-white bg-brand-orange hover:bg-brand-orange-hover active:scale-95 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all duration-200 group" href="#contact">
+<span>Explore AI Solutions</span>
+<i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
+</a>
+</div>
+</div>
+<!-- 3 Glassmorphic Feature Cards with 3D Icons, Hover Glow & Highlights -->
+<div class="space-y-3.5 pt-2">
+<!-- Feature 1: AI Chat Agents -->
+<div class="spotlight-card spotlight-card-dark group bg-slate-900/70 hover:bg-slate-900/95 border border-slate-800 hover:border-orange-500/50 p-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-orange-500/10 hover:-translate-y-1 flex items-center justify-between backdrop-blur-md cursor-pointer" onclick="openServiceModal('ai-agent-integration')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 p-1 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-orange-500/40 transition-transform duration-300">
+<svg class="w-7 h-7 text-brand-orange drop-shadow-md" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" /></svg>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white group-hover:text-brand-orange transition-colors">AI Chat Agents</h4>
+<p class="text-xs text-slate-400 mt-0.5">Talk to customers automatically and convert leads 24/7.</p>
+</div>
+</div>
+<i class="fa-solid fa-arrow-right text-slate-600 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all text-xs mr-2"></i>
+</div>
+<!-- Feature 2: Business Automation -->
+<div class="spotlight-card spotlight-card-dark group bg-slate-900/70 hover:bg-slate-900/95 border border-slate-800 hover:border-orange-500/50 p-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-orange-500/10 hover:-translate-y-1 flex items-center justify-between backdrop-blur-md cursor-pointer" onclick="openServiceModal('ai-automation')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 p-1 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-orange-500/40 transition-transform duration-300">
+<svg class="w-7 h-7 text-brand-orange drop-shadow-md" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white group-hover:text-brand-orange transition-colors">Business Automation</h4>
+<p class="text-xs text-slate-400 mt-0.5">Automate repetitive workflows and eliminate manual errors.</p>
+</div>
+</div>
+<i class="fa-solid fa-arrow-right text-slate-600 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all text-xs mr-2"></i>
+</div>
+<!-- Feature 3: Website & App AI -->
+<div class="spotlight-card spotlight-card-dark group bg-slate-900/70 hover:bg-slate-900/95 border border-slate-800 hover:border-orange-500/50 p-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-orange-500/10 hover:-translate-y-1 flex items-center justify-between backdrop-blur-md cursor-pointer" onclick="openServiceModal('website-&amp;-app-ai')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 p-1 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-orange-500/40 transition-transform duration-300">
+<svg class="w-7 h-7 text-brand-orange drop-shadow-md" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" /></svg>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white group-hover:text-brand-orange transition-colors">Website &amp; App AI</h4>
+<p class="text-xs text-slate-400 mt-0.5">Bring intelligent features and real-time models to your apps.</p>
+</div>
+</div>
+<i class="fa-solid fa-arrow-right text-slate-600 group-hover:text-brand-orange group-hover:translate-x-1.5 transition-all text-xs mr-2"></i>
+</div>
+</div>
+</div>
+<!-- Right Column: High-End Dual Showcase (Isometric Workstation + Floating Glass AI Chat Widget) -->
+<div class="lg:col-span-6 relative flex flex-col items-center justify-center">
+<!-- Ambient Glow Behind Device Render -->
+<div class="absolute -inset-2 bg-gradient-to-r from-brand-orange/25 via-cyan-500/20 to-brand-orange/20 rounded-3xl blur-2xl opacity-70 pointer-events-none animate-glow"></div>
+<!-- Main Futuristic Workstation 3D Render -->
+<div class="w-full rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-950/60 shadow-2xl relative group">
+<img loading="lazy" decoding="async" alt="Nexus AI Workstation 3D Render" class="w-full h-auto object-cover transform group-hover:scale-[1.03] transition-transform duration-700" src="/images/img_8f0e4095.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-60 pointer-events-none"></div>
+<!-- Floating Badge: Performance with Animated Ping -->
+<div class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md border border-slate-700/60 rounded-full px-3.5 py-1 flex items-center gap-2 shadow-lg hover:border-slate-500 transition-colors">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="text-[11px] font-bold text-slate-200 tracking-wide">Active 24/7 • 99.4% Accuracy</span>
+</div>
+</div>
+<!-- Overlaid Frosted Glassmorphic Chat Widget -->
+<div class="w-full sm:w-[92%] -mt-16 sm:-mt-20 z-20 bg-slate-900/90 backdrop-blur-xl rounded-2xl border border-slate-700/60 shadow-2xl p-4 sm:p-5 hover:border-slate-600/80 transition-colors">
+<!-- Chat Header -->
+<div class="flex items-center justify-between pb-3 border-b border-slate-800">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-slate-950 border border-slate-800 p-0.5 flex items-center justify-center">
+<img loading="lazy" decoding="async" alt="Nexus AI Bot" class="w-full h-full object-contain" src="/images/placeholder.webp"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-white">Nexus AI Agent</span>
+<!-- Subtle Pulse on Green Status Indicator -->
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-emerald-400/10 text-emerald-400 text-[9px] font-bold rounded-full border border-emerald-400/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Online
+                </span>
+</div>
+<span class="text-[10px] text-slate-400 block">Autonomous Business Workflow Engine</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-slate-500 text-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<i class="fa-solid fa-ellipsis ml-1 hover:text-white transition-colors cursor-pointer"></i>
+</div>
+</div>
+<!-- Chat Messages -->
+<div class="py-3.5 space-y-2.5 text-xs">
+<!-- Bot Message 1 -->
+<div class="flex gap-2 max-w-[88%]">
+<div class="w-5 h-5 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center text-[9px] shrink-0 mt-0.5">
+<i class="fa-solid fa-robot"></i>
+</div>
+<div class="bg-slate-800/90 text-slate-200 p-2.5 rounded-xl rounded-tl-none border border-slate-700/60 leading-relaxed shadow-sm">
+              Hello! 👋 How can I help your business grow today?
+            </div>
+</div>
+<!-- User Query -->
+<div class="flex justify-end">
+<div class="bg-brand-orange text-white p-2.5 rounded-xl rounded-tr-none leading-relaxed max-w-[85%] font-medium shadow-md shadow-orange-500/20">
+              I would like to automate our customer inquiries and lead capture.
+            </div>
+</div>
+<!-- Bot Response -->
+<div class="flex gap-2 max-w-[90%]">
+<div class="w-5 h-5 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center text-[9px] shrink-0 mt-0.5">
+<i class="fa-solid fa-bolt"></i>
+</div>
+<div class="bg-slate-800/90 text-slate-200 p-2.5 rounded-xl rounded-tl-none border border-slate-700/60 leading-relaxed shadow-sm">
+<span class="text-brand-orange font-semibold">Nexus AI:</span> Setting up custom workflow with instant response &amp; CRM sync... ⚡
+            </div>
+</div>
+</div>
+<!-- Chat Input Field -->
+<div class="relative pt-1">
+<input class="w-full bg-slate-950/90 border border-slate-700/80 rounded-full py-2 pl-4 pr-10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors" placeholder="Ask Nexus AI anything..." type="text"/>
+<button aria-label="Send message" class="absolute right-1 top-2 w-6 h-6 rounded-full bg-brand-orange hover:bg-brand-orange-hover active:scale-90 text-white flex items-center justify-center text-[10px] transition-all shadow-md">
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+<!-- END: AISolutionsDarkSection -->
+<!-- BEGIN: HowItWorksProcessSection -->
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Header -->
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-bold text-brand-orange uppercase tracking-wider">HOW IT WORKS</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+            Your Idea. Our Process. <span class="text-brand-orange">Real Results.</span>
+</h2>
+</div>
+<!-- 4-Step Linear Flow with Hover Scaling & Connecting Directional Indicators -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+<!-- Step 1 -->
+<div class="text-center md:text-left flex flex-col items-center md:items-start group relative cursor-default">
+<div class="w-12 h-12 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-brand-orange font-bold text-base mb-4 shadow-sm group-hover:scale-115 group-hover:bg-brand-orange group-hover:text-white group-hover:shadow-md group-hover:shadow-orange-500/30 transition-all duration-300">
+              01
+            </div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Discover</h3>
+<p class="text-xs text-slate-500 mt-2 leading-relaxed">We understand your business and goals.</p>
+<!-- Animated Connecting Arrow (Visible on desktop) -->
+<div class="hidden md:flex absolute top-6 -right-4 text-orange-300 animate-arrow pointer-events-none">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="text-center md:text-left flex flex-col items-center md:items-start group relative cursor-default">
+<div class="w-12 h-12 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-brand-orange font-bold text-base mb-4 shadow-sm group-hover:scale-115 group-hover:bg-brand-orange group-hover:text-white group-hover:shadow-md group-hover:shadow-orange-500/30 transition-all duration-300">
+              02
+            </div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Plan</h3>
+<p class="text-xs text-slate-500 mt-2 leading-relaxed">We define the right digital solution.</p>
+<div class="hidden md:flex absolute top-6 -right-4 text-orange-300 animate-arrow pointer-events-none">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="text-center md:text-left flex flex-col items-center md:items-start group relative cursor-default">
+<div class="w-12 h-12 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-brand-orange font-bold text-base mb-4 shadow-sm group-hover:scale-115 group-hover:bg-brand-orange group-hover:text-white group-hover:shadow-md group-hover:shadow-orange-500/30 transition-all duration-300">
+              03
+            </div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Build</h3>
+<p class="text-xs text-slate-500 mt-2 leading-relaxed">We design, develop and integrate.</p>
+<div class="hidden md:flex absolute top-6 -right-4 text-orange-300 animate-arrow pointer-events-none">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="text-center md:text-left flex flex-col items-center md:items-start group cursor-default">
+<div class="w-12 h-12 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-brand-orange font-bold text-base mb-4 shadow-sm group-hover:scale-115 group-hover:bg-brand-orange group-hover:text-white group-hover:shadow-md group-hover:shadow-orange-500/30 transition-all duration-300">
+              04
+            </div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Grow</h3>
+<p class="text-xs text-slate-500 mt-2 leading-relaxed">We optimize, automate and improve.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HowItWorksProcessSection -->
+<!-- BEGIN: OurWorkSection -->
+<section class="py-20 bg-slate-50/70 border-t border-slate-100" id="work">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Top bar: Title + Filter Pills -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+<div>
+<span class="text-xs font-bold text-brand-orange uppercase tracking-wider">OUR WORK</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1 tracking-tight">Built for Real Businesses.</h2>
+</div>
+<!-- Filter Pills with Interactive States -->
+<div class="flex flex-wrap items-center gap-2" id="portfolioFilters">
+<button class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95" data-filter="all">All</button>
+<button class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 transition-all active:scale-95" data-filter="websites">Websites</button>
+<button class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 transition-all active:scale-95" data-filter="apps">Apps</button>
+<button class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 transition-all active:scale-95" data-filter="ai">AI</button>
+<button class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 transition-all active:scale-95" data-filter="marketing">Marketing</button>
+</div>
+</div>
+<!-- 4 Featured Project Cards with Zoom on Hover & Animated Arrow Nudge -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="projectsGrid">
+<!-- Project 1: Modern Business Website -->
+<div class="spotlight-card spotlight-card-light project-card bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col cursor-pointer" data-category="websites" data-project-id="nextgen-solutions">
+<div class="h-52 w-full overflow-hidden rounded-t-2xl bg-gradient-to-b from-slate-50 to-white flex items-center justify-center p-2">
+<img loading="lazy" decoding="async" alt="Modern Business Website 3D Render" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out" src="/images/img_ad70f9d7.webp"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Modern Business Website</h4>
+<span class="inline-block mt-1 text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded group-hover:bg-orange-50 group-hover:text-brand-orange transition-colors">Web Development</span>
+</div>
+<div class="pt-4 flex justify-end">
+<a class="text-xs font-bold text-slate-600 group-hover:text-brand-orange flex items-center gap-1.5" href="#work">
+<span>View Project</span> <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1.5 transition-transform duration-200"></i>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 2: Fitness Mobile App -->
+<div class="spotlight-card spotlight-card-light project-card bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col cursor-pointer" data-category="apps" data-project-id="fittrack">
+<div class="h-52 w-full overflow-hidden rounded-t-2xl bg-gradient-to-b from-slate-50 to-white flex items-center justify-center p-2">
+<img loading="lazy" decoding="async" alt="Fitness Mobile App 3D Render" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out" src="/images/img_770dc097.webp"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Fitness Mobile App</h4>
+<span class="inline-block mt-1 text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded group-hover:bg-orange-50 group-hover:text-brand-orange transition-colors">App Development</span>
+</div>
+<div class="pt-4 flex justify-end">
+<a class="text-xs font-bold text-slate-600 group-hover:text-brand-orange flex items-center gap-1.5" href="#work">
+<span>View Project</span> <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1.5 transition-transform duration-200"></i>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 3: AI Chatbot Integration -->
+<div class="spotlight-card spotlight-card-light project-card bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col cursor-pointer" data-category="ai" data-project-id="smartsupport-ai">
+<div class="h-52 w-full overflow-hidden rounded-t-2xl bg-gradient-to-b from-slate-50 to-white flex items-center justify-center p-2">
+<img loading="lazy" decoding="async" alt="AI Chatbot Integration 3D Render" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out" src="/images/img_855fc733.webp"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-brand-orange transition-colors">AI Chatbot Integration</h4>
+<span class="inline-block mt-1 text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded group-hover:bg-orange-50 group-hover:text-brand-orange transition-colors">AI Solutions</span>
+</div>
+<div class="pt-4 flex justify-end">
+<a class="text-xs font-bold text-slate-600 group-hover:text-brand-orange flex items-center gap-1.5" href="#work">
+<span>View Project</span> <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1.5 transition-transform duration-200"></i>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 4: Digital Marketing Campaign -->
+<div class="spotlight-card spotlight-card-light project-card bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col cursor-pointer" data-category="marketing" data-project-id="localbizz">
+<div class="h-52 w-full overflow-hidden rounded-t-2xl bg-gradient-to-b from-slate-50 to-white flex items-center justify-center p-2">
+<img loading="lazy" decoding="async" alt="Digital Marketing Campaign 3D Render" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out" src="/images/img_296e9870.webp"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Digital Marketing Campaign</h4>
+<span class="inline-block mt-1 text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded group-hover:bg-orange-50 group-hover:text-brand-orange transition-colors">SEO • Ads</span>
+</div>
+<div class="pt-4 flex justify-end">
+<a class="text-xs font-bold text-slate-600 group-hover:text-brand-orange flex items-center gap-1.5" href="#work">
+<span>View Project</span> <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1.5 transition-transform duration-200"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: OurWorkSection -->
+<!-- BEGIN: DigitalGrowthFrameworkSection -->
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-xl mx-auto mb-14">
+<span class="text-xs font-bold text-brand-orange uppercase tracking-wider">DIGITAL GROWTH</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+            Build. Get Found. <span class="text-brand-orange">Grow.</span>
+</h2>
+<p class="text-sm text-slate-500 mt-2">Everything your business needs — from development to customers.</p>
+</div>
+<!-- 3 Pillars Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative items-center">
+<!-- Pillar 1: BUILD -->
+<div class="spotlight-card spotlight-card-light bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 card-hover-effect">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-lg bg-orange-100 text-brand-orange flex items-center justify-center text-sm">
+<i class="fa-solid fa-cube"></i>
+</div>
+<h3 class="font-bold text-slate-900 tracking-wide text-base uppercase">BUILD</h3>
+</div>
+<ul class="space-y-2.5 text-xs font-semibold text-slate-600">
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Websites
+              </li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Apps
+              </li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> AI Systems
+              </li>
+</ul>
+</div>
+<!-- Pillar 2: GET FOUND -->
+<div class="spotlight-card spotlight-card-light bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 card-hover-effect">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-lg bg-orange-100 text-brand-orange flex items-center justify-center text-sm">
+<i class="fa-solid fa-magnifying-glass"></i>
+</div>
+<h3 class="font-bold text-slate-900 tracking-wide text-base uppercase">GET FOUND</h3>
+</div>
+<ul class="space-y-2.5 text-xs font-semibold text-slate-600">
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> SEO
+              </li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> GEO
+              </li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> AEO
+              </li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Google Business Profile
+              </li>
+</ul>
+</div>
+<!-- Pillar 3: GROW -->
+<div class="spotlight-card spotlight-card-light bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 card-hover-effect">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-lg bg-orange-100 text-brand-orange flex items-center justify-center text-sm">
+<i class="fa-solid fa-chart-simple"></i>
+</div>
+<h3 class="font-bold text-slate-900 tracking-wide text-base uppercase">GROW</h3>
+</div>
+<ul class="space-y-2.5 text-xs font-semibold text-slate-600">
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Google Ads
+              </li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Meta Ads
+              </li>
+<li class="flex items-center gap-2">
+<i class="fa-solid fa-check text-brand-orange text-[10px]"></i> TikTok Ads
+              </li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- END: DigitalGrowthFrameworkSection -->
+<!-- BEGIN: StatsCounterBar -->
+<section class="py-12 bg-brand-dark text-white border-y border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex items-center gap-4 justify-center md:justify-start card-hover-effect cursor-default">
+<div class="w-12 h-12 rounded-full border border-orange-500/40 text-brand-orange flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">
+<i class="fa-solid fa-heart"></i>
+</div>
+<div>
+<span class="text-2xl sm:text-3xl font-extrabold text-white block leading-tight">100+</span>
+<span class="text-xs text-slate-400">Projects Completed</span>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-center md:justify-start card-hover-effect cursor-default">
+<div class="w-12 h-12 rounded-full border border-orange-500/40 text-brand-orange flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">
+<i class="fa-solid fa-users"></i>
+</div>
+<div>
+<span class="text-2xl sm:text-3xl font-extrabold text-white block leading-tight">50+</span>
+<span class="text-xs text-slate-400">Happy Clients</span>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-center md:justify-start card-hover-effect cursor-default">
+<div class="w-12 h-12 rounded-full border border-orange-500/40 text-brand-orange flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">
+<i class="fa-solid fa-chart-line"></i>
+</div>
+<div>
+<span class="text-2xl sm:text-3xl font-extrabold text-white block leading-tight">5+</span>
+<span class="text-xs text-slate-400">Years of Experience</span>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-center md:justify-start card-hover-effect cursor-default">
+<div class="w-12 h-12 rounded-full border border-orange-500/40 text-brand-orange flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">
+<i class="fa-solid fa-star"></i>
+</div>
+<div>
+<span class="text-2xl sm:text-3xl font-extrabold text-white block leading-tight">98%</span>
+<span class="text-xs text-slate-400">Client Satisfaction</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: StatsCounterBar -->
+<!-- BEGIN: WhyNexusAndTestimonialsSection -->
+<section class="py-20 bg-slate-50/50" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Why Nexus -->
+<div class="lg:col-span-5 space-y-8">
+<div class="relative flex items-center justify-center p-2">
+<img loading="lazy" decoding="async" alt="Nexus AI Analytics 3D Laptop and Mobile Mockup" class="w-full max-w-xl h-auto object-contain hover:scale-105 transition-transform duration-500 animate-float" src="/images/placeholder.webp" style="mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse at center, black 65%, transparent 98%); mask-image: radial-gradient(ellipse at center, black 65%, transparent 98%); filter: contrast(1.15) brightness(1.05);"/>
+</div></div>
+<!-- Right Column: What Our Clients Say -->
+<div class="lg:col-span-7">
+<h3 class="text-xl font-extrabold text-slate-900 mb-6">What Our Clients Say</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Review 1 -->
+<div class="spotlight-card spotlight-card-light bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between card-hover-effect">
+<div>
+<p class="text-xs text-slate-600 leading-relaxed italic">"Nexus transformed our online presence. Their team is professional, creative and always delivers."</p>
+</div>
+<div class="pt-5 border-t border-slate-100 mt-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">SK</div>
+<div>
+<h5 class="text-xs font-bold text-slate-900">Sarah Khan</h5>
+<span class="text-[10px] text-slate-400 block">Founder, Bloom Store</span>
+<div class="flex text-amber-400 text-[9px] mt-0.5">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="spotlight-card spotlight-card-light bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between card-hover-effect">
+<div>
+<p class="text-xs text-slate-600 leading-relaxed italic">"The AI chatbot they built for us has saved hours of work and improved customer satisfaction."</p>
+</div>
+<div class="pt-5 border-t border-slate-100 mt-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">JM</div>
+<div>
+<h5 class="text-xs font-bold text-slate-900">James Miller</h5>
+<span class="text-[10px] text-slate-400 block">CEO, BrightPath Solutions</span>
+<div class="flex text-amber-400 text-[9px] mt-0.5">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="spotlight-card spotlight-card-light bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between card-hover-effect">
+<div>
+<p class="text-xs text-slate-600 leading-relaxed italic">"Highly recommend Nexus! They handled our website, ads and SEO — everything we needed."</p>
+</div>
+<div class="pt-5 border-t border-slate-100 mt-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">AR</div>
+<div>
+<h5 class="text-xs font-bold text-slate-900">Ali Raza</h5>
+<span class="text-[10px] text-slate-400 block">Owner, TechPro</span>
+<div class="flex text-amber-400 text-[9px] mt-0.5">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: WhyNexusAndTestimonialsSection -->
+<!-- BEGIN: FAQAccordionSection -->
+<section class="py-20 bg-white border-t border-slate-100" id="faq">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-xl mx-auto mb-14">
+<span class="text-xs font-bold text-brand-orange uppercase tracking-wider">FREQUENTLY ASKED QUESTIONS</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+            Got Questions? <br/>
+            We've Got Answers.
+          </h2>
+</div>
+<!-- Two Column Accordion List with Fluid Smooth Transitions -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 max-w-5xl mx-auto">
+<!-- Column 1 -->
+<div class="space-y-4">
+<!-- Q1 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-1">
+<span>What type of websites do you build?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-1">
+                We build modern corporate websites, high-converting landing pages, e-commerce stores, web applications, and headless CMS solutions optimized for velocity and conversion.
+              </div>
+</div>
+<!-- Q2 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-2">
+<span>Do you build custom mobile apps?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-2">
+                Yes, we architect cross-platform mobile apps for iOS and Android using React Native and Flutter, with robust cloud backends and smooth UX.
+              </div>
+</div>
+<!-- Q3 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-3">
+<span>Can you integrate AI agents into my existing website?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-3">
+                Absolutely. We can embed conversational AI chatbots trained on your custom knowledge base, CRM systems, and customer support databases.
+              </div>
+</div>
+<!-- Q4 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-4">
+<span>What is the difference between SEO, GEO and AEO?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-4">
+                SEO focuses on traditional search engine rankings (Google, Bing). GEO (Generative Engine Optimization) targets AI search engines like Perplexity &amp; ChatGPT Search. AEO (Answer Engine Optimization) ensures your brand is the direct voice/source answer.
+              </div>
+</div>
+</div>
+<!-- Column 2 -->
+<div class="space-y-4">
+<!-- Q5 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-5">
+<span>Do you manage Google, Meta and TikTok Ads?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-5">
+                Yes, we provide end-to-end paid media strategy, ad creative development, continuous A/B testing, and conversion-rate optimization across all major ad networks.
+              </div>
+</div>
+<!-- Q6 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-6">
+<span>How long does a project take?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-6">
+                Standard website projects take 2 to 4 weeks. Custom web apps and complex AI integrations typically range between 4 to 8 weeks depending on scope.
+              </div>
+</div>
+<!-- Q7 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-7">
+<span>Do you offer ongoing support?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-7">
+                Yes, we offer monthly SLA support, server maintenance, performance updates, and ongoing campaign growth retainers.
+              </div>
+</div>
+<!-- Q8 -->
+<div class="border-b border-slate-200 pb-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left text-sm font-bold text-slate-900 hover:text-brand-orange transition-colors py-1 group" data-target="faq-8">
+<span>How much does it cost?</span>
+<i class="fa-solid fa-plus text-xs text-slate-400 group-hover:text-brand-orange transition-all duration-300"></i>
+</button>
+<div class="faq-content hidden pt-3 text-xs text-slate-500 leading-relaxed" id="faq-8">
+                Every business is unique. We provide tailored pricing tiers depending on feature sets and performance targets. Reach out for a free itemized proposal.
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FAQAccordionSection -->
+<!-- BEGIN: CallToActionOrangeBanner -->
+<section class="bg-gradient-to-r from-orange-500 via-brand-orange to-orange-600 text-white py-14 relative overflow-hidden" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div>
+<h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+            Have an Idea? <br class="sm:hidden"/>
+            Let's Build It.
+          </h2>
+<p class="text-orange-100 text-sm mt-1">Tell us what you want to build, automate or grow.</p>
+</div>
+<a class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-bold text-white bg-slate-950 hover:bg-black active:scale-95 transition-all shadow-xl hover:shadow-2xl hover:scale-105 shrink-0 group" href="#contact">
+<span>Start Your Project</span>
+<i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+</a>
+</div>
+</section>
+<!-- END: CallToActionOrangeBanner -->
+</main>
+<!-- BEGIN: MainFooter -->
+<Footer />
+<!-- END: MainFooter -->
+<!-- BEGIN: InteractiveScripts -->
+<script is:inline data-purpose="spotlight-hover">
+    // High-performance vanilla JS cursor spotlight effect for interactive cards
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const spotlightCards = document.querySelectorAll('.spotlight-card');
+      
+      spotlightCards.forEach(card => {
+        let isHovered = false;
+        
+        card.addEventListener('mouseenter', () => {
+          isHovered = true;
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          if (!isHovered) isHovered = true;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          isHovered = false;
+        });
+      });
+    }
+  </script>
+<script is:inline data-purpose="faq-toggle">
+    // FAQ Accordion Interactivity with smooth expand/collapse and icon rotation
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-target');
+        const content = document.getElementById(targetId);
+        const icon = button.querySelector('i');
+        
+        if (content.classList.contains('hidden')) {
+          content.classList.remove('hidden');
+          icon.classList.remove('fa-plus');
+          icon.classList.add('fa-minus', 'rotate-180', 'text-brand-orange');
+        } else {
+          content.classList.add('hidden');
+          icon.classList.add('fa-plus');
+          icon.classList.remove('fa-minus', 'rotate-180', 'text-brand-orange');
+        }
+      });
+    });
+  </script>
+<script is:inline data-purpose="portfolio-filter">
+    // Interactive Portfolio Filter Tabs
+    const filterButtons = document.querySelectorAll('#portfolioFilters .filter-btn');
+    const projectCards = document.querySelectorAll('#projectsGrid .project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Switch active tab styling
+        filterButtons.forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('bg-white', 'text-slate-600');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('bg-white', 'text-slate-600');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+            card.classList.remove('opacity-0', 'scale-95');
+            card.classList.add('opacity-100', 'scale-100');
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+<script is:inline data-purpose="mobile-nav">
+    // Mobile Hamburger Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close menu on link click
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+  </script>
+<!-- END: InteractiveScripts -->
+
+<!-- BEGIN: Service Details Modal -->
+<div aria-labelledby="service-modal-title" aria-modal="true" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md overflow-y-auto opacity-0 transition-opacity duration-300" id="service-details-modal" role="dialog">
+  <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto transform scale-95 transition-transform duration-300 flex flex-col" id="service-modal-container">
+    <div class="relative bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+      <span class="bg-orange-100 text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm" id="service-modal-category">Category</span>
+      <button aria-label="Close modal" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-brand-orange text-slate-500 hover:text-white flex items-center justify-center transition-all duration-200 focus:outline-none shadow-sm group" onclick="closeServiceModal()" type="button">
+        <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
+      <div class="flex items-start gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0 shadow-inner border border-orange-100/50" id="service-modal-icon-container"></div>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight" id="service-modal-title">Service Title</h2>
+          <p class="text-sm text-slate-500 mt-1 font-medium" id="service-modal-tagline">Tagline goes here.</p>
+        </div>
+      </div>
+      <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+        <p class="text-sm text-slate-600 leading-relaxed" id="service-modal-description">Detailed description.</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Key Features & Benefits</h4>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-modal-features"></ul>
+      </div>
+    </div>
+    <div class="bg-slate-50 px-6 sm:px-8 py-5 border-t border-slate-100 flex items-center justify-between gap-4 shrink-0">
+      <span class="text-xs text-slate-500 font-medium hidden sm:inline-block">Ready to get started?</span>
+      <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+        <button class="px-5 py-2.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors duration-200" onclick="closeServiceModal()" type="button">Cancel</button>
+        <a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-brand-orange hover:bg-[#e04a04] hover:shadow-lg hover:shadow-orange-500/25 transition-all duration-200 shadow-md" href="/contact" onclick="closeServiceModal()">
+          Create Your Project <span class="ml-1.5">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END: Service Details Modal -->
+<!-- BEGIN: Service Modal Logic -->
+<script is:inline>
+  const serviceData = {
+    'web-development': { category: 'Build', title: 'Web Development', tagline: 'Custom, fast and responsive websites built for your brand.', description: 'We engineer highly optimized, fully responsive web applications that deliver exceptional user experiences. From corporate landing pages to complex e-commerce platforms, our code is clean, secure, and built to scale with your growing business needs.', features: ['Lightning Fast Load Times', 'Responsive Mobile-First Design', 'SEO-Optimized Architecture', 'Custom CMS Integration'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>' },
+    'app-development': { category: 'Build', title: 'App Development', tagline: 'Modern mobile applications for iOS and Android.', description: 'Transform your ideas into powerful mobile applications. We specialize in native and cross-platform app development, ensuring a smooth, native-like experience across all devices with robust back-end integrations.', features: ['Cross-Platform Compatibility', 'Intuitive UI/UX Design', 'Secure API Integrations', 'Ongoing Maintenance & Support'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"></path></svg>' },
+    'ai-automation': { category: 'Intelligence', title: 'AI Automation', tagline: 'Automate repetitive tasks and streamline workflows.', description: 'Free up your team\'s valuable time by automating manual, repetitive tasks using cutting-edge AI technologies. We design custom automated workflows that reduce human error, drastically cut operational costs, and increase overall efficiency.', features: ['Custom Workflow Automation', 'Data Entry Automation', 'Cost & Time Reduction', 'Scalable System Architecture'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path></svg>' },
+    'ai-agent-integration': { category: 'Intelligence', title: 'AI Chat Agents', tagline: 'Connect AI agents to your website and applications.', description: 'Deploy intelligent conversational AI agents on your platform. These smart assistants can handle customer support 24/7, qualify leads dynamically, and guide users through your sales funnel without requiring human intervention.', features: ['24/7 Customer Support', 'Automated Lead Qualification', 'Natural Language Processing', 'Seamless Platform Integration'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path></svg>' },
+    'ai-integration': { category: 'Intelligence', title: 'Website & App AI', tagline: 'Integrate AI into your existing systems and tools.', description: 'Enhance your existing software stack with powerful AI capabilities. Whether it is adding predictive analytics to your CRM or integrating OpenAI APIs into your proprietary dashboard, we seamlessly connect modern AI to your legacy systems.', features: ['Custom API Integrations', 'Predictive Analytics', 'CRM & ERP Enhancements', 'Data Security Compliance'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path></svg>' },
+    'seo': { category: 'Grow', title: 'SEO • GEO • AEO', tagline: 'Rank higher on search engines and AI-driven platforms.', description: 'Achieve total search dominance. We optimize your brand not just for traditional search engines (SEO), but also for hyper-local geographic searches (GEO) and modern AI-driven conversational search engines (AEO) to ensure maximum visibility.', features: ['On-Page & Technical SEO', 'Local SEO (GEO) Optimization', 'AI Engine Optimization (AEO)', 'Comprehensive Keyword Strategy'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"></path></svg>' },
+    'meta-ads': { category: 'Grow', title: 'Paid Advertising', tagline: 'Grow your brand with targeted ad campaigns.', description: 'Leverage the immense user bases of Facebook, Instagram, and TikTok. We create visually compelling ad creatives and deploy hyper-targeted audience strategies to generate qualified leads and skyrocket your direct consumer sales.', features: ['Advanced Audience Targeting', 'High-Converting Ad Creatives', 'Lead Generation Campaigns', 'Pixel Tracking & Analytics'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"></path></svg>' },
+    'google-ads': { category: 'Grow', title: 'Google Ads', tagline: 'Target the right audience with high-converting campaigns.', description: 'Drive immediate, high-intent traffic to your website. Our certified Google Ads specialists design, manage, and continuously optimize search, display, and Performance Max campaigns to maximize your Return on Ad Spend (ROAS).', features: ['High-Intent Search Campaigns', 'Display & Retargeting', 'Performance Max Setup', 'A/B Testing & Optimization'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' },
+    'google-profile': { category: 'Grow', title: 'Google Business Profile', tagline: 'Improve local presence and acquire nearby customers.', description: 'Dominate local search results. We fully optimize your Google Business Profile, manage customer reviews, and ensure your business appears precisely when nearby customers are actively searching for your services.', features: ['Profile Optimization', 'Local Map Ranking', 'Review Management System', 'Monthly Insight Reporting'], icon: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path></svg>' }
+  };
+
+  function openServiceModal(key) {
+    const data = serviceData[key];
+    if (!data) return;
+    document.getElementById('service-modal-category').textContent = data.category;
+    document.getElementById('service-modal-title').textContent = data.title;
+    document.getElementById('service-modal-tagline').textContent = data.tagline;
+    document.getElementById('service-modal-description').textContent = data.description;
+    document.getElementById('service-modal-icon-container').innerHTML = data.icon;
+    const featuresList = document.getElementById('service-modal-features');
+    featuresList.innerHTML = '';
+    data.features.forEach(feature => {
+      const li = document.createElement('li');
+      li.className = 'flex items-center gap-2 text-sm text-slate-700 bg-white p-2 rounded-lg border border-slate-100 shadow-sm';
+      li.innerHTML = `<svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg> <span>${feature}</span>`;
+      featuresList.appendChild(li);
+    });
+    const modal = document.getElementById('service-details-modal');
+    const container = document.getElementById('service-modal-container');
+    if(modal.classList.contains('hidden')) {
+      modal.classList.remove('hidden');
+      void modal.offsetWidth;
+      modal.classList.remove('opacity-0');
+      modal.classList.add('opacity-100');
+      container.classList.remove('scale-95');
+      container.classList.add('scale-100');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeServiceModal() {
+    const modal = document.getElementById('service-details-modal');
+    const container = document.getElementById('service-modal-container');
+    modal.classList.remove('opacity-100');
+    modal.classList.add('opacity-0');
+    container.classList.remove('scale-100');
+    container.classList.add('scale-95');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 300);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('service-details-modal');
+    const container = document.getElementById('service-modal-container');
+    if (modal && container) {
+      modal.addEventListener('click', (e) => {
+        if (!container.contains(e.target)) {
+          closeServiceModal();
+        }
+      });
+    }
+  });
+</script>
+<!-- END: Service Modal Logic -->
+
+
+<!-- BEGIN: CaseStudyModal -->
+<div aria-labelledby="modal-project-title" aria-modal="true" class="modal-hidden fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/60 backdrop-blur-md overflow-y-auto" id="case-study-modal" role="dialog">
+<!-- Modal Dialog Container -->
+<div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto max-h-[92vh] flex flex-col" id="case-study-modal-container">
+<!-- Header Banner & Top Bar -->
+<div class="relative bg-gradient-to-r from-slate-900 via-[#111622] to-slate-900 px-6 sm:px-8 py-5 border-b border-slate-800/80 flex items-center justify-between shrink-0">
+<div class="flex items-center space-x-3">
+<span class="bg-[#FF5400] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm" id="modal-category-badge">
+          Website
+        </span>
+<span class="text-xs sm:text-sm font-medium text-slate-300" id="modal-project-client">
+          Client Case Study
+        </span>
+</div>
+<!-- Close Button with glowing hover ring -->
+<button aria-label="Close modal" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-[#FF5400] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none shadow-sm group" id="modal-close-btn" type="button">
+<svg class="w-5 h-5 transition-transform duration-200 group-hover:rotate-90" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</div>
+<!-- Scrollable Body Content -->
+<div class="overflow-y-auto p-6 sm:p-8 space-y-8 custom-scrollbar">
+<!-- Title & Executive Overview -->
+<div>
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight leading-tight" id="modal-project-title">
+          HealthCare Plus
+        </h2>
+<p class="text-sm sm:text-base text-slate-600 mt-2 font-normal leading-relaxed" id="modal-project-tagline">
+          Modern healthcare website with appointment booking and online consultation features.
+        </p>
+</div>
+<!-- Hero Mockup Display with Glassmorphism Border -->
+<div class="relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner group">
+<img loading="lazy" decoding="async" alt="Project Showcase" class="w-full max-h-80 sm:max-h-96 object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]" id="modal-project-image" src=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+</div>
+<!-- Impact Metrics Row (3 dynamic stat cards) -->
+<div>
+<div class="text-xs font-bold text-[#FF5400] tracking-wider uppercase mb-3 flex items-center">
+<span class="w-2 h-2 rounded-full bg-[#FF5400] mr-2 animate-pulse"></span>
+          Key Results &amp; Business Impact
+        </div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4" id="modal-stats-grid">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Challenge & Solution Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50/80 p-5 sm:p-6 rounded-2xl border border-slate-100">
+<div>
+<h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center">
+<svg class="w-4 h-4 text-[#FF5400] mr-1.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            The Challenge
+          </h4>
+<p class="text-xs sm:text-sm text-slate-600 leading-relaxed" id="modal-challenge-text">
+            The client struggled with outdated scheduling tools, heavy customer bounce rates, and manual administrative overhead for bookings.
+          </p>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center">
+<svg class="w-4 h-4 text-emerald-600 mr-1.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Our Solution
+          </h4>
+<p class="text-xs sm:text-sm text-slate-600 leading-relaxed" id="modal-solution-text">
+            Engineered a custom high-performance web platform featuring live patient calendar syncing, WebRTC encrypted video consults, and automated reminders.
+          </p>
+</div>
+</div>
+<!-- Tech Stack Badges -->
+<div>
+<h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Technologies &amp; Architecture</h4>
+<div class="flex flex-wrap gap-2" id="modal-tech-stack">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Testimonial Quote -->
+<div class="relative bg-gradient-to-r from-orange-50/60 to-slate-50 p-5 sm:p-6 rounded-2xl border border-orange-100 flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-[#FF5400] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm" id="modal-author-avatar">
+          HP
+        </div>
+<div>
+<p class="text-xs sm:text-sm italic text-slate-700 leading-relaxed" id="modal-quote-text">
+            "Nexus completely revolutionized how our users experience our platform. The performance gains and user feedback have been truly extraordinary."
+          </p>
+<div class="mt-2 text-xs font-semibold text-slate-900" id="modal-quote-author">
+            Dr. Sarah Evans — Clinical Director
+          </div>
+</div>
+</div>
+</div>
+<!-- Modal Footer CTA Actions -->
+<div class="bg-slate-50 px-6 sm:px-8 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+<span class="text-xs text-slate-500 font-medium hidden sm:inline-block">Ready to achieve similar results?</span>
+<div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+<button class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors duration-200" id="modal-dismiss-btn" type="button">
+          Back to Work
+        </button>
+<a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#FF5400] hover:bg-[#e04a00] hover:shadow-lg hover:shadow-orange-500/25 transition-all duration-200 shadow-md" href="#contact" id="modal-cta-primary">
+          Request Similar Project <span class="ml-1.5">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- END: CaseStudyModal -->
+<!-- BEGIN: CaseStudyModalScript -->
+<script is:inline data-purpose="case-study-modal-logic">
+  document.addEventListener('DOMContentLoaded', () => {
+    // Complete project database for all 9 projects
+    const caseStudiesData = {
+      'healthcare-plus': {
+        title: 'HealthCare Plus',
+        category: 'Website',
+        client: 'HealthCare Plus Network',
+        tagline: 'Modern healthcare website with appointment booking and encrypted online consultation features.',
+        image: '/images/img_10951979.webp',
+        stats: [
+          { label: 'Patient Bookings', value: '+145%' },
+          { label: 'Wait Time Reduction', value: '42%' },
+          { label: 'Patient Rating', value: '99.2%' }
+        ],
+        challenge: 'A fragmented booking system with high patient drop-off and cumbersome administrative triage across clinics.',
+        solution: 'Built an end-to-end HIPAA-conscious telemedicine portal offering synchronous video calls, fast booking slots, and automated SMS reminders.',
+        tech: ['React.js', 'Node.js', 'WebRTC', 'Tailwind CSS', 'PostgreSQL', 'Stripe Health'],
+        quote: '"Nexus delivered far beyond expectations. Our bookings doubled in the first quarter alone, and both patients and doctors love the simplicity."',
+        author: 'Dr. Sarah Evans — Clinical Operations Director',
+        initials: 'SE'
+      },
+      'fittrack': {
+        title: 'FitTrack',
+        category: 'App',
+        client: 'FitTrack Global',
+        tagline: 'Fitness and wellness mobile app with personalized workout plans and progress tracking.',
+        image: '/images/img_faadfea4.webp',
+        stats: [
+          { label: 'App Store Rating', value: '4.9 ★' },
+          { label: 'Active Daily Users', value: '80k+' },
+          { label: 'User Retention (30d)', value: '74%' }
+        ],
+        challenge: 'Fitness enthusiasts needed an intuitive, distraction-free tool to monitor macro-nutrition and strength progression with offline reliability.',
+        solution: 'Engineered a cross-platform Flutter application with Apple HealthKit & Google Fit sync, dynamic meal planners, and gamified streak achievements.',
+        tech: ['Flutter', 'Firebase', 'HealthKit API', 'Google Fit', 'Cloud Functions'],
+        quote: '"The user experience Nexus built is buttery smooth. We hit top 10 in health app charts within 45 days of launch!"',
+        author: 'Marcus Vance — Co-founder & Product Lead',
+        initials: 'MV'
+      },
+      'smartsupport-ai': {
+        title: 'SmartSupport AI',
+        category: 'AI',
+        client: 'FinTech Dynamics',
+        tagline: 'AI chatbot integrated into website for 24/7 customer support and instant lead capture.',
+        image: '/images/img_36f4c086.webp',
+        stats: [
+          { label: 'Cost Reduction', value: '68%' },
+          { label: 'First Response Time', value: '< 2 sec' },
+          { label: 'Lead Capture Rate', value: '+3.4x' }
+        ],
+        challenge: 'Support ticket backlogs during off-hours led to lost sales and frustrated inquiries on high-ticket financial services.',
+        solution: 'Deployed a custom RAG-powered vector AI agent trained on internal knowledge bases to resolve queries instantly and qualify inbound sales prospects.',
+        tech: ['OpenAI GPT-4o', 'LangChain', 'Pinecone Vector DB', 'Next.js', 'Webhooks'],
+        quote: '"The bot resolves over 70% of inbound tickets without human intervention and seamlessly hands off qualified sales prospects to our team."',
+        author: 'Elena Rostova — VP of Operations',
+        initials: 'ER'
+      },
+      'urbanstyle': {
+        title: 'UrbanStyle',
+        category: 'Website',
+        client: 'UrbanStyle Apparel',
+        tagline: 'Ecommerce website with seamless shopping experience and secure multi-currency payments.',
+        image: '/images/img_d31cd71f.webp',
+        stats: [
+          { label: 'Conversion Rate', value: '+210%' },
+          { label: 'Checkout Speed', value: '0.8s' },
+          { label: 'Average Order Value', value: '+$38' }
+        ],
+        challenge: 'A sluggish legacy store suffered from 6-second page load times and extreme cart abandonment on mobile checkouts.',
+        solution: 'Constructed a headless storefront powered by Shopify Plus and Next.js, featuring instantaneous filtering, 1-click Apple Pay, and predictive inventory.',
+        tech: ['Shopify Plus', 'Next.js', 'Tailwind CSS', 'Vercel Edge', 'Algolia Search'],
+        quote: '"Our conversion rate immediately doubled after launch. Nexus created an aesthetic, high-converting digital storefront that sets us apart."',
+        author: 'Christian Blake — Founder & CEO',
+        initials: 'CB'
+      },
+      'localbizz': {
+        title: 'LocalBizz',
+        category: 'Marketing',
+        client: 'Metropolitan Services Group',
+        tagline: 'Complete digital marketing campaign (SEO + Ads) driving sustainable local business growth.',
+        image: '/images/img_17b61040.webp',
+        stats: [
+          { label: 'Return on Ad Spend', value: '4.8x ROAS' },
+          { label: 'Inbound Leads', value: '+320%' },
+          { label: 'Customer CPA', value: '-54%' }
+        ],
+        challenge: 'High cost-per-click ads with zero geo-targeted landing page relevance resulted in wasted marketing budget.',
+        solution: 'Revamped the entire funnel with hyper-localized landing pages, keyword clustering, Google Ads Smart Bidding, and targeted Meta retargeting.',
+        tech: ['Google Ads', 'Meta Pixel', 'Google Tag Manager', 'GEO Landing Pages', 'Looker Studio'],
+        quote: '"We went from struggling for weekly inquiries to having our field crews booked solid 3 weeks in advance."',
+        author: 'David Miller — Managing Director',
+        initials: 'DM'
+      },
+      'foodiehub': {
+        title: 'FoodieHub',
+        category: 'App',
+        client: 'FoodieHub Logistics',
+        tagline: 'Food delivery app with real-time tracking, merchant portal, and multiple payment options.',
+        image: '/images/img_b2c90b54.webp',
+        stats: [
+          { label: 'Avg Delivery Time', value: '22 min' },
+          { label: 'Active Restaurant Hubs', value: '350+' },
+          { label: 'Monthly Orders', value: '140K+' }
+        ],
+        challenge: 'Lagging driver location pings caused inaccurate delivery ETAs, customer cancellations, and cold food complaints.',
+        solution: 'Developed a custom real-time dispatch engine using WebSockets, automated courier routing algorithms, and a customer tracking interface.',
+        tech: ['React Native', 'Node.js', 'Socket.io', 'Google Maps API', 'Stripe Connect', 'Redis'],
+        quote: '"The real-time driver tracking transformed our customer trust and helped us scale to 4 new cities within 6 months."',
+        author: 'Priya Patel — Head of Product',
+        initials: 'PP'
+      },
+      'nextgen-solutions': {
+        title: 'NextGen Solutions',
+        category: 'Website',
+        client: 'NextGen Enterprises',
+        tagline: 'Corporate website with clean design, investor portal, and modern professional brand identity.',
+        image: '/images/img_b88cbd94.webp',
+        stats: [
+          { label: 'Enterprise Inquiries', value: '+180%' },
+          { label: 'Average Session Time', value: '+3.2 min' },
+          { label: 'Lighthouse Score', value: '99/100' }
+        ],
+        challenge: 'A generic legacy site failed to convey enterprise-grade credibility, hindering multimillion-dollar B2B deals.',
+        solution: 'Architected a cutting-edge corporate showcase with 3D product visualizers, interactive product calculators, and headless CMS content syndication.',
+        tech: ['Next.js 14', 'Tailwind CSS', 'Sanity CMS', 'Framer Motion', 'AWS CloudFront'],
+        quote: '"Our enterprise sales cycle sped up noticeably because prospects now see our technological leadership immediately."',
+        author: 'Arthur Pendelton — Chief Commercial Officer',
+        initials: 'AP'
+      },
+      'autoflow': {
+        title: 'AutoFlow',
+        category: 'AI',
+        client: 'Apex Logistics Global',
+        tagline: 'AI automation system to handle repetitive invoice audits, vendor approvals, and workflow pipelines.',
+        image: '/images/img_971988d5.webp',
+        stats: [
+          { label: 'Weekly Hours Saved', value: '25+ hrs' },
+          { label: 'Data Accuracy Rate', value: '99.8%' },
+          { label: 'ROI Payback Period', value: '< 60 days' },
+        ],
+        challenge: 'Staff were spending dozens of hours each week manually keying data across billing PDFs and back-office ERP software.',
+        solution: 'Built intelligent OCR vision pipelines and LLM-powered validation agents that classify invoices, check line items, and route approvals.',
+        tech: ['Python', 'OpenAI Vision', 'LangChain', 'FastAPI', 'Make / Zapier Webhooks'],
+        quote: '"AutoFlow eradicated human data entry errors entirely. It is by far the highest ROI digital tool our company has introduced."',
+        author: 'Rachel Sterling — Operations Director',
+        initials: 'RS'
+      },
+      'prime-motors': {
+        title: 'Prime Motors',
+        category: 'Marketing',
+        client: 'Prime Motors Auto Dealership',
+        tagline: 'Google Business Profile optimization with local SEO, geo-reputation management, and call tracking.',
+        image: '/images/img_07cda6e0.webp',
+        stats: [
+          { label: 'Phone Call Leads', value: '+340%' },
+          { label: 'Local Map Pack Rank', value: '#1 in City' },
+          { label: 'Direction Requests', value: '+285%' }
+        ],
+        challenge: 'The dealership was missing from top local search results, forfeiting buyers to regional competitors just miles away.',
+        solution: 'Engineered a comprehensive local authority strategy: citation cleaning, automated SMS review invites, Geo-targeted content, and Google Maps ranking.',
+        tech: ['Google Business Profile', 'Local SEO Schema', 'Review Engine', 'CallRail Tracking'],
+        quote: '"Within 90 days, we became the undisputed #1 ranked auto dealer on Google Maps in our metropolitan area."',
+        author: 'George Harrison — General Sales Manager',
+        initials: 'GH'
+      }
+    };
+
+    const modal = document.getElementById('case-study-modal');
+    const closeBtn = document.getElementById('modal-close-btn');
+    const dismissBtn = document.getElementById('modal-dismiss-btn');
+    let lastActiveElement = null;
+
+    // Open Modal function
+    function openCaseStudy(projectId) {
+      const data = caseStudiesData[projectId];
+      if (!data) return;
+
+      lastActiveElement = document.activeElement;
+
+      // Populate elements
+      document.getElementById('modal-project-title').textContent = data.title;
+      document.getElementById('modal-project-tagline').textContent = data.tagline;
+      document.getElementById('modal-category-badge').textContent = data.category;
+      document.getElementById('modal-project-client').textContent = data.client;
+      document.getElementById('modal-project-image').src = data.image;
+      document.getElementById('modal-project-image').alt = data.title;
+      document.getElementById('modal-challenge-text').textContent = data.challenge;
+      document.getElementById('modal-solution-text').textContent = data.solution;
+      document.getElementById('modal-quote-text').textContent = data.quote;
+      document.getElementById('modal-quote-author').textContent = data.author;
+      document.getElementById('modal-author-avatar').textContent = data.initials;
+
+      // Stats
+      const statsGrid = document.getElementById('modal-stats-grid');
+      statsGrid.innerHTML = data.stats.map(s => `
+        <div class="bg-orange-50/70 p-4 rounded-xl border border-orange-100/80 flex flex-col">
+          <span class="text-2xl sm:text-3xl font-extrabold text-[#FF5400] tracking-tight">${s.value}</span>
+          <span class="text-xs text-slate-600 font-medium mt-0.5">${s.label}</span>
+        </div>
+      `).join('');
+
+      // Tech Stack
+      const techStack = document.getElementById('modal-tech-stack');
+      techStack.innerHTML = data.tech.map(t => `
+        <span class="px-3 py-1 bg-slate-100 hover:bg-orange-50 hover:text-[#FF5400] text-slate-700 rounded-full text-xs font-semibold border border-slate-200 transition-colors duration-200 cursor-default">
+          ${t}
+        </span>
+      `).join('');
+
+      // Display Modal
+      modal.classList.remove('modal-hidden');
+      modal.classList.add('modal-visible');
+      document.body.classList.add('overflow-hidden');
+
+      // Focus close button for accessibility
+      setTimeout(() => {
+        closeBtn.focus();
+      }, 50);
+    }
+
+    // Close Modal function
+    function closeCaseStudy() {
+      modal.classList.remove('modal-visible');
+      modal.classList.add('modal-hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (lastActiveElement) {
+        lastActiveElement.focus();
+      }
+    }
+
+    // Card click events
+    const portfolioCards = document.querySelectorAll('.portfolio-card, .project-card');
+    portfolioCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        const projectId = card.getAttribute('data-project-id');
+        if (projectId) {
+          openCaseStudy(projectId);
+        }
+      });
+    });
+
+    // Close on buttons
+    closeBtn.addEventListener('click', closeCaseStudy);
+    dismissBtn.addEventListener('click', closeCaseStudy);
+
+    // Close on outside backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeCaseStudy();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('modal-visible')) {
+        closeCaseStudy();
+      }
+    });
+
+    // Handle internal CTA link
+    const ctaPrimary = document.getElementById('modal-cta-primary');
+    ctaPrimary.addEventListener('click', () => {
+      closeCaseStudy();
+    });
+  });
+</script>
+<!-- END: CaseStudyModalScript -->
+</body></html>

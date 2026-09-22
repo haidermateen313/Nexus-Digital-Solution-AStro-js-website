@@ -1,0 +1,702 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+---
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Digital Solutions - Smart Solutions for Modern Businesses</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<style data-purpose="custom-decorations">
+    .gradient-badge {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(249, 115, 22, 0.05) 100%);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 60% 40%, rgba(249, 115, 22, 0.18), transparent 65%);
+    }
+    .check-list-icon {
+      stroke: #f97316;
+      stroke-width: 2.5;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .custom-shadow {
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    }
+    .custom-shadow-hover {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .custom-shadow-hover:hover {
+      box-shadow: 0 20px 35px -5px rgba(249, 115, 22, 0.08), 0 10px 18px -4px rgba(0, 0, 0, 0.05);
+      transform: translateY(-5px);
+      border-color: rgba(249, 115, 22, 0.32);
+    }
+    .custom-shadow-hover:hover .card-icon-3d {
+      transform: scale(1.08) rotate(-1.5deg);
+    }
+    .custom-shadow-hover:hover .learn-arrow {
+      transform: translateX(4px);
+    }
+    .custom-shadow-hover:hover .check-list-icon {
+      transform: scale(1.15);
+    }
+
+    /* Staggered entrance delays */
+    . { animation-delay: 100ms; }
+    . { animation-delay: 150ms; }
+    . { animation-delay: 200ms; }
+    . { animation-delay: 250ms; }
+    . { animation-delay: 300ms; }
+    . { animation-delay: 400ms; }
+    . { animation-delay: 500ms; }
+
+    /* Focus visible rings */
+    a:focus-visible, button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #ff5e14;
+    }
+
+    /* Vestibular Accessibility / Prefers Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+      .animate-float-workstation,
+      .animate-float-subtle,
+      .animate-glow-pulse,
+      .,
+      .-down,
+      . {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#fafafa] text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-orange-500 selection:text-white">
+<!-- BEGIN: MainHeader -->
+<Header />
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden" data-purpose="solutions-hero">
+<!-- Background subtle gradient aura with breathing loop -->
+<div class="absolute inset-0 pointer-events-none hero-glow animate-glow-pulse"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Content Column -->
+<div class="lg:col-span-6 space-y-6">
+<!-- Section Badge Tag -->
+<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+<span class="w-4 h-0.5 bg-orange-500 rounded-full"></span>
+              OUR SOLUTIONS
+            </div>
+<h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              Smart Solutions for <br class="hidden sm:inline"/>
+<span class="text-orange-500">Modern Businesses.</span>
+</h1>
+<p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              From development to marketing, we provide complete digital solutions to help you work smarter, reach more people and grow faster.
+            </p>
+<!-- Quick Category Pill Selector / Highlights -->
+<div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3.5" data-purpose="quick-solution-pills">
+<!-- Build Pill -->
+<a class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs hover:border-orange-400 hover:shadow-md hover:shadow-orange-500/5 hover:-translate-y-1 transition-all duration-300 group cursor-pointer" href="#build-section">
+<div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white group-hover:rotate-3">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<div class="text-xs font-bold text-slate-900 leading-none group-hover:text-orange-600 transition-colors">Build</div>
+<div class="text-[10px] text-slate-500 mt-1">Your Presence</div>
+</div>
+</a>
+<!-- Automate Pill -->
+<a class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs hover:border-orange-400 hover:shadow-md hover:shadow-orange-500/5 hover:-translate-y-1 transition-all duration-300 group cursor-pointer" href="#intelligence-section">
+<div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white group-hover:rotate-3">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<div class="text-xs font-bold text-slate-900 leading-none group-hover:text-orange-600 transition-colors">Automate</div>
+<div class="text-[10px] text-slate-500 mt-1">Your Work</div>
+</div>
+</a>
+<!-- Reach Pill -->
+<a class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs hover:border-orange-400 hover:shadow-md hover:shadow-orange-500/5 hover:-translate-y-1 transition-all duration-300 group cursor-pointer" href="#grow-section">
+<div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white group-hover:rotate-3">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<div class="text-xs font-bold text-slate-900 leading-none group-hover:text-orange-600 transition-colors">Reach</div>
+<div class="text-[10px] text-slate-500 mt-1">Your Audience</div>
+</div>
+</a>
+<!-- Grow Pill -->
+<a class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs hover:border-orange-400 hover:shadow-md hover:shadow-orange-500/5 hover:-translate-y-1 transition-all duration-300 group cursor-pointer" href="#grow-section">
+<div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white group-hover:rotate-3">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<div class="text-xs font-bold text-slate-900 leading-none group-hover:text-orange-600 transition-colors">Grow</div>
+<div class="text-[10px] text-slate-500 mt-1">Your Business</div>
+</div>
+</a>
+</div>
+</div>
+<!-- Right Showcase Visual with 3D Laptop, Badges and Metrics with gentle floating loop -->
+<div class="lg:col-span-6 relative flex justify-center items-center" data-purpose="hero-laptop-showcase">
+<div class="relative w-full max-w-xl mx-auto flex items-center justify-center">
+<div class="absolute -inset-4 bg-gradient-to-tr from-orange-500/20 to-amber-500/10 rounded-full blur-3xl pointer-events-none transform -translate-y-4 animate-glow-pulse"></div>
+<div class="relative w-full flex items-center justify-center animate-float-workstation" style="background: transparent !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; outline: none !important; box-shadow: none !important;">
+<img loading="eager" decoding="sync" fetchpriority="high" alt="Nexus modern business solutions 3D laptop analytics and mobile platform" class="w-full h-auto object-cover block transform transition-all duration-700 hover:scale-[1.03] cursor-pointer" src="/images/solutions_3d_hero_nobg.webp"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: BuildCategorySection -->
+<section class="py-16 md:py-20 border-t border-slate-100 bg-white" data-purpose="build-solutions" id="build-section">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Category Header Info -->
+<div class="lg:col-span-4 space-y-4 lg:sticky lg:top-28">
+<span class="text-xs font-extrabold uppercase tracking-widest text-orange-600">BUILD</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Build Digital <br/>Products That <span class="text-orange-500">Perform.</span>
+</h2>
+<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              We create fast, secure and scalable websites and mobile applications tailored to your business needs.
+            </p>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 text-sm font-bold text-orange-600 hover:text-orange-700 group transition-colors" href="#">
+<span class="group-hover:underline underline-offset-4">Explore All Build Solutions</span>
+<span class="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Feature Cards Grid (2 Column) -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1: Web Development -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-6 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer" data-purpose="web-development-card">
+<div>
+<!-- Mockup Banner Header -->
+<div class="flex items-center justify-between mb-4">
+<div class="w-9 h-9 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center font-mono font-bold text-sm transition-transform duration-300 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white">
+                    &lt;/&gt;
+                  </div>
+<!-- Mini browser preview chip -->
+<img loading="lazy" decoding="async" alt="3D Web Mockup" class="w-20 h-16 object-contain rounded-lg card-icon-3d transition-all duration-300" src="/images/img_dbb8cc7d.webp"/>
+</div>
+<h3 class="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-orange-600 transition-colors">Web Development</h3>
+<p class="text-xs text-slate-500 mb-5 leading-relaxed">Custom, responsive and high-performance websites for your brand.</p>
+<!-- Bullet Points with Orange Checks -->
+<ul class="space-y-2.5 text-xs font-medium text-slate-700 mb-6">
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Business Websites</span>
+</li>
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">E-commerce Stores</span>
+</li>
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Landing Pages</span>
+</li>
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">CMS &amp; Custom Solutions</span>
+</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-slate-100">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Card 2: App Development -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-6 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer" data-purpose="app-development-card">
+<div>
+<!-- Mockup Banner Header -->
+<div class="flex items-center justify-between mb-4">
+<div class="w-9 h-9 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<!-- Smartphone miniature preview chip -->
+<img loading="lazy" decoding="async" alt="3D App Phone Mockup" class="w-14 h-16 object-contain rounded-lg card-icon-3d transition-all duration-300" src="/images/img_a90e86a3.webp"/>
+</div>
+<h3 class="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-orange-600 transition-colors">App Development</h3>
+<p class="text-xs text-slate-500 mb-5 leading-relaxed">Modern mobile applications designed for iOS and Android platforms.</p>
+<!-- Bullet Points with Orange Checks -->
+<ul class="space-y-2.5 text-xs font-medium text-slate-700 mb-6">
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">iOS &amp; Android Apps</span>
+</li>
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Cross-Platform (Flutter/React Native)</span>
+</li>
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">UI/UX Design</span>
+</li>
+<li class="flex items-center gap-2.5 group/item">
+<svg class="w-4 h-4 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">App Maintenance</span>
+</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-slate-100">
+<a class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: BuildCategorySection -->
+<!-- BEGIN: IntelligenceCategorySection -->
+<section class="py-16 md:py-20 border-t border-slate-100 bg-slate-50/50" data-purpose="intelligence-solutions" id="intelligence-section">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Intelligence Header Info -->
+<div class="lg:col-span-4 space-y-4 lg:sticky lg:top-28">
+<span class="text-xs font-extrabold uppercase tracking-widest text-orange-600">INTELLIGENCE</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Automate. Integrate. <br/><span class="text-orange-500">Think Smarter.</span>
+</h2>
+<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Use AI to save time, improve efficiency and create better customer experiences across all touchpoints.
+            </p>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 text-sm font-bold text-orange-600 hover:text-orange-700 group transition-colors" href="#">
+<span class="group-hover:underline underline-offset-4">Explore All Intelligence Solutions</span>
+<span class="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Feature Cards Grid (3 Column) -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Card 1: AI Automation -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-5 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer">
+<div>
+<div class="mb-4 overflow-hidden rounded-2xl">
+<img loading="lazy" decoding="async" alt="AI Automation Icon" class="w-14 h-14 rounded-2xl object-contain drop-shadow-md card-icon-3d transition-transform duration-300" src="/images/img_93882631.webp"/>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">AI Automation</h3>
+<p class="text-xs text-slate-500 mb-4 leading-normal">Automate repetitive tasks and streamline your workflow with intelligent systems.</p>
+<ul class="space-y-2 text-xs font-medium text-slate-700 mb-5">
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Process Automation</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Data Handling</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Smart Workflows</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Custom AI Solutions</span>
+</li>
+</ul>
+</div>
+<div class="pt-3 border-t border-slate-100">
+<a class="inline-flex items-center gap-1 text-xs font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Card 2: AI Agent Integration -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-5 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer">
+<div>
+<div class="mb-4 overflow-hidden rounded-2xl">
+<img loading="lazy" decoding="async" alt="AI Agent Integration Icon" class="w-14 h-14 rounded-2xl object-contain drop-shadow-md card-icon-3d transition-transform duration-300" src="/images/img_6a7f3e5a.webp"/>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">AI Agent Integration</h3>
+<p class="text-xs text-slate-500 mb-4 leading-normal">Connect AI agents to your website and applications for 24/7 engagement.</p>
+<ul class="space-y-2 text-xs font-medium text-slate-700 mb-5">
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Chat Agents</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Lead Qualification</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Customer Support</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Business Assistants</span>
+</li>
+</ul>
+</div>
+<div class="pt-3 border-t border-slate-100">
+<a class="inline-flex items-center gap-1 text-xs font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Card 3: AI Integration -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-5 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer">
+<div>
+<div class="mb-4 overflow-hidden rounded-2xl">
+<img loading="lazy" decoding="async" alt="AI Integration Icon" class="w-14 h-14 rounded-2xl object-contain drop-shadow-md card-icon-3d transition-transform duration-300" src="/images/img_01250956.webp"/>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">AI Integration</h3>
+<p class="text-xs text-slate-500 mb-4 leading-normal">Integrate AI smoothly into your existing systems and third-party software tools.</p>
+<ul class="space-y-2 text-xs font-medium text-slate-700 mb-5">
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">API Integrations</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Third-party Tools</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">CRM &amp; ERP</span>
+</li>
+<li class="flex items-center gap-2 group/item">
+<svg class="w-3.5 h-3.5 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Custom Integrations</span>
+</li>
+</ul>
+</div>
+<div class="pt-3 border-t border-slate-100">
+<a class="inline-flex items-center gap-1 text-xs font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: IntelligenceCategorySection -->
+<!-- BEGIN: GrowCategorySection -->
+<section class="py-16 md:py-20 border-t border-slate-100 bg-white" data-purpose="grow-solutions" id="grow-section">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Grow Header Info -->
+<div class="lg:col-span-4 space-y-4 lg:sticky lg:top-28">
+<span class="text-xs font-extrabold uppercase tracking-widest text-orange-600">GROW</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Get Found. Reach More. <br/><span class="text-orange-500">Grow Faster.</span>
+</h2>
+<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Strategic marketing solutions to increase your visibility, attract the right audience and boost your sales sustainably.
+            </p>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 text-sm font-bold text-orange-600 hover:text-orange-700 group transition-colors" href="#">
+<span class="group-hover:underline underline-offset-4">Explore All Growth Solutions</span>
+<span class="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Feature Cards Grid (4 Column Layout) -->
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Card 1: SEO • GEO • AEO -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-4 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer">
+<div>
+<div class="mb-3 overflow-hidden rounded-2xl">
+<img loading="lazy" decoding="async" alt="SEO Icon" class="w-14 h-14 rounded-2xl object-contain drop-shadow-md card-icon-3d transition-transform duration-300" src="/images/img_bf94aa82.webp"/>
+</div>
+<h3 class="text-sm font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">SEO • GEO • AEO</h3>
+<p class="text-[11px] text-slate-500 mb-3 leading-snug">Rank higher on search engines and AI-driven search platforms.</p>
+<ul class="space-y-1.5 text-[11px] font-medium text-slate-700 mb-4">
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">On-Page &amp; Off-Page SEO</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">GEO (Local &amp; Global)</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">AEO (AI Search Optimization)</span>
+</li>
+</ul>
+</div>
+<div class="pt-2.5 border-t border-slate-100">
+<a class="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Card 2: Google Ads -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-4 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer">
+<div>
+<div class="mb-3 overflow-hidden rounded-2xl">
+<img loading="lazy" decoding="async" alt="Google Ads Icon" class="w-14 h-14 rounded-2xl object-contain drop-shadow-md card-icon-3d transition-transform duration-300" src="/images/img_5c1d96cd.webp"/>
+</div>
+<h3 class="text-sm font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">Google Ads</h3>
+<p class="text-[11px] text-slate-500 mb-3 leading-snug">High-performing ad campaigns to maximize your advertising ROI.</p>
+<ul class="space-y-1.5 text-[11px] font-medium text-slate-700 mb-4">
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Search Ads</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Display Ads</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Performance Max</span>
+</li>
+</ul>
+</div>
+<div class="pt-2.5 border-t border-slate-100">
+<a class="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Card 3: Meta Ads -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-4 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer">
+<div>
+<div class="mb-3 overflow-hidden rounded-2xl">
+<img loading="lazy" decoding="async" alt="Meta Ads Icon" class="w-14 h-14 rounded-2xl object-contain drop-shadow-md card-icon-3d transition-transform duration-300" src="/images/img_354be90c.webp"/>
+</div>
+<h3 class="text-sm font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">Meta Ads</h3>
+<p class="text-[11px] text-slate-500 mb-3 leading-snug">Grow your brand and get quality leads with Meta Ads (Facebook &amp; Instagram).</p>
+<ul class="space-y-1.5 text-[11px] font-medium text-slate-700 mb-4">
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Audience Targeting</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Ad Creatives</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Campaign Management</span>
+</li>
+</ul>
+</div>
+<div class="pt-2.5 border-t border-slate-100">
+<a class="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+<!-- Card 4: TikTok Ads -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-4 custom-shadow custom-shadow-hover flex flex-col justify-between group cursor-pointer">
+<div>
+<div class="mb-3 overflow-hidden rounded-2xl">
+<img loading="lazy" decoding="async" alt="TikTok Ads Icon" class="w-14 h-14 rounded-2xl object-contain drop-shadow-md card-icon-3d transition-transform duration-300" src="/images/img_9c2f8a42.webp"/>
+</div>
+<h3 class="text-sm font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">TikTok Ads</h3>
+<p class="text-[11px] text-slate-500 mb-3 leading-snug">Reach new audiences and boost your sales with viral TikTok campaigns.</p>
+<ul class="space-y-1.5 text-[11px] font-medium text-slate-700 mb-4">
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Creative Strategy</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Audience Targeting</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Performance Tracking</span>
+</li>
+<li class="flex items-center gap-1.5 group/item">
+<svg class="w-3 h-3 check-list-icon" fill="none" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="group-hover/item:text-slate-900 transition-colors">Local SEO</span>
+</li>
+</ul>
+</div>
+<div class="pt-2.5 border-t border-slate-100">
+<a class="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600 group-hover:text-orange-700 transition-colors" href="#">
+<span class="">Learn More</span>
+<span class="learn-arrow transition-transform duration-200">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: GrowCategorySection -->
+<!-- BEGIN: WhyChooseNexusDarkSection -->
+<section class="bg-[#0b0f19] text-white py-16 md:py-24 border-y border-slate-800 relative overflow-hidden" data-purpose="why-choose-nexus">
+<div class="absolute -top-40 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left CTA & Header Area -->
+<div class="lg:col-span-5 space-y-6">
+<span class="inline-block px-3 py-1 rounded bg-orange-500/10 border border-orange-500/20 text-[10px] font-bold tracking-widest text-orange-400 uppercase">
+              WHY CHOOSE NEXUS
+            </span>
+<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              More Than Just Services. <br/>
+<span class="text-orange-500">Real Business Impact.</span>
+</h2>
+<p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-md">
+              We combine technology, creativity and strategy to deliver solutions that make a tangible difference in conversions and growth.
+            </p>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-medium px-6 py-3 rounded-full text-sm shadow-md shadow-orange-500/20 hover:shadow-orange-500/40 transition-all duration-300 transform hover:scale-[1.03] active:scale-95 group" href="#contact">
+<span class="">Start Your Project</span>
+<svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+<!-- Right 4 Core Value Pillars -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 border-l border-slate-800/80 pl-0 lg:pl-8">
+<!-- Pillar 1: Custom Development -->
+<div class="space-y-2 p-4 rounded-xl border border-transparent hover:border-slate-800 hover:bg-white/[0.02] transition-all duration-300 group">
+<div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 mb-3 group-hover:scale-110 group-hover:border-orange-500/40 transition-all duration-300">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h4 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors">Custom Development</h4>
+<p class="text-xs text-slate-400 leading-relaxed">No templates. Just unique solutions engineered for your business model.</p>
+</div>
+<!-- Pillar 2: AI-First Thinking -->
+<div class="space-y-2 p-4 rounded-xl border border-transparent hover:border-slate-800 hover:bg-white/[0.02] transition-all duration-300 group">
+<div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 mb-3 group-hover:scale-110 group-hover:border-orange-500/40 transition-all duration-300">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h4 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors">AI-First Thinking</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Smarter automation and intelligent systems embedded directly into everything we build.</p>
+</div>
+<!-- Pillar 3: Full-Service Digital -->
+<div class="space-y-2 p-4 rounded-xl border border-transparent hover:border-slate-800 hover:bg-white/[0.02] transition-all duration-300 group">
+<div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 mb-3 group-hover:scale-110 group-hover:border-orange-500/40 transition-all duration-300">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h4 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors">Full-Service Digital</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Development + AI + SEO + Ads. All cohesive under one roof.</p>
+</div>
+<!-- Pillar 4: Scalable Solutions -->
+<div class="space-y-2 p-4 rounded-xl border border-transparent hover:border-slate-800 hover:bg-white/[0.02] transition-all duration-300 group">
+<div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 mb-3 group-hover:scale-110 group-hover:border-orange-500/40 transition-all duration-300">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h4 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors">Scalable Solutions</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Architected for high concurrency and built resiliently for where your business is going.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: WhyChooseNexusDarkSection -->
+<!-- BEGIN: HowItWorksTimeline -->
+<section class="py-16 md:py-20 bg-white" data-purpose="how-it-works">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Header Info -->
+<div class="mb-12">
+<span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-orange-600 bg-orange-50 px-2.5 py-1 rounded">
+            HOW IT WORKS
+          </span>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
+            Turning Your Goals Into <span class="text-orange-500">Digital Success.</span>
+</h2>
+</div>
+<!-- 4 Step Timeline Columns -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+<!-- Step 1: Discover -->
+<div class="relative group p-4 rounded-xl transition-all duration-300 hover:bg-orange-50/40 hover:-translate-y-1 cursor-pointer" data-purpose="step-1">
+<div class="flex items-center justify-between mb-4">
+<span class="w-9 h-9 rounded-full bg-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-110 group-hover:shadow-orange-500/40 transition-all duration-300">
+                01
+              </span>
+<span class="hidden lg:block text-slate-300 group-hover:translate-x-1.5 group-hover:text-orange-400 transition-all duration-200">→</span>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">Discover</h3>
+<p class="text-xs text-slate-500 leading-relaxed">We learn about your business, goals and challenges.</p>
+</div>
+<!-- Step 2: Plan -->
+<div class="relative group p-4 rounded-xl transition-all duration-300 hover:bg-orange-50/40 hover:-translate-y-1 cursor-pointer" data-purpose="step-2">
+<div class="flex items-center justify-between mb-4">
+<span class="w-9 h-9 rounded-full bg-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-110 group-hover:shadow-orange-500/40 transition-all duration-300">
+                02
+              </span>
+<span class="hidden lg:block text-slate-300 group-hover:translate-x-1.5 group-hover:text-orange-400 transition-all duration-200">→</span>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">Plan</h3>
+<p class="text-xs text-slate-500 leading-relaxed">We create the right strategy and architecture solution.</p>
+</div>
+<!-- Step 3: Build -->
+<div class="relative group p-4 rounded-xl transition-all duration-300 hover:bg-orange-50/40 hover:-translate-y-1 cursor-pointer" data-purpose="step-3">
+<div class="flex items-center justify-between mb-4">
+<span class="w-9 h-9 rounded-full bg-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-110 group-hover:shadow-orange-500/40 transition-all duration-300">
+                03
+              </span>
+<span class="hidden lg:block text-slate-300 group-hover:translate-x-1.5 group-hover:text-orange-400 transition-all duration-200">→</span>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">Build</h3>
+<p class="text-xs text-slate-500 leading-relaxed">We design, develop and integrate systems with precision.</p>
+</div>
+<!-- Step 4: Grow -->
+<div class="relative group p-4 rounded-xl transition-all duration-300 hover:bg-orange-50/40 hover:-translate-y-1 cursor-pointer" data-purpose="step-4">
+<div class="flex items-center justify-between mb-4">
+<span class="w-9 h-9 rounded-full bg-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-110 group-hover:shadow-orange-500/40 transition-all duration-300">
+                04
+              </span>
+</div>
+<h3 class="text-base font-bold text-slate-900 mb-1 group-hover:text-orange-600 transition-colors">Grow</h3>
+<p class="text-xs text-slate-500 leading-relaxed">We optimize, improve and scale your business consistently.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HowItWorksTimeline -->
+<!-- BEGIN: BottomOrangeCTA -->
+<section class="bg-gradient-to-r from-orange-500 via-orange-600 to-amber-500 text-white py-12 relative overflow-hidden" data-purpose="bottom-cta-strip">
+<!-- Angled decorative slice background -->
+<div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div>
+<span class="text-[10px] font-extrabold uppercase tracking-widest text-orange-100 block mb-1">
+            READY TO GET STARTED?
+          </span>
+<h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Have an Idea? Let's Build It.</h2>
+<p class="text-orange-100 text-xs sm:text-sm mt-1">Tell us what you want to build, automate or grow.</p>
+</div>
+<div>
+<a class="inline-flex items-center gap-2.5 bg-slate-950 hover:bg-slate-900 text-white px-7 py-3 rounded-full text-sm font-bold shadow-lg shadow-black/20 hover:scale-105 active:scale-95 transition-all duration-300 group" href="#contact">
+<span class="">Start Your Project</span>
+<svg class="w-4 h-4 text-orange-400 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+</section>
+<!-- END: BottomOrangeCTA -->
+</main>
+<!-- BEGIN: MainFooter -->
+<Footer />
+<!-- END: MainFooter -->
+</body></html>

@@ -1,0 +1,549 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+---
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us - Nexus Digital Solutions</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Custom Config -->
+<script is:inline>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c',
+              dark: '#0B0F17'
+            },
+            primary: '#ff5e14',
+            'primary-dark': '#a93800'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            handwritten: ['"Caveat"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Typography & Global Styles -->
+<style data-purpose="typography">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+  </style>
+<!-- Custom Layout & Component Styles & Animation Choreography -->
+<style data-purpose="layout-decorations">
+    /* Subtle glow and geometric decor */
+    .glow-orange {
+      background: radial-gradient(circle, rgba(255, 94, 20, 0.15) 0%, rgba(255,255,255,0) 70%);
+    }
+    .dark-glow {
+      background: radial-gradient(circle at right, rgba(255, 94, 20, 0.18) 0%, rgba(11, 15, 23, 0) 65%);
+    }
+
+    /* Keyframes for entrance, floating & ambient glow */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes ambientFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(-0.5deg);
+      }
+    }
+
+    @keyframes subtlePulseGlow {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes subtleFloatLaptop {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .animate-entrance {
+      animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .delay-100 { animation-delay: 100ms; }
+    .delay-150 { animation-delay: 150ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-250 { animation-delay: 250ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-400 { animation-delay: 400ms; }
+    .delay-500 { animation-delay: 500ms; }
+
+    .floating-hero-badge {
+      animation: ambientFloat 7s ease-in-out infinite;
+    }
+
+    .glow-pulse-ambient {
+      animation: subtlePulseGlow 6s ease-in-out infinite;
+    }
+
+    .floating-laptop-node {
+      animation: subtleFloatLaptop 8s ease-in-out infinite;
+    }
+
+    /* Interactive Elevate Smooth Transition Class */
+    .card-elevate {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .card-elevate:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px -8px rgba(255, 94, 20, 0.12), 0 8px 16px -6px rgba(0, 0, 0, 0.06);
+      border-color: rgba(255, 94, 20, 0.4);
+    }
+
+    /* Accessibility: Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-entrance,
+      .floating-hero-badge,
+      .glow-pulse-ambient,
+      .floating-laptop-node,
+      .group-hover\:scale-105 {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+      .card-elevate:hover {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#ff5e14] selection:text-white">
+<!-- BEGIN: TopNavbar -->
+<Header />
+<!-- END: TopNavbar -->
+<main>
+<!-- BEGIN: AboutHeroSection -->
+<section class="relative pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+<!-- Background Ambient Glow with slow pulsing -->
+<div class="absolute top-0 right-0 w-[600px] h-[600px] glow-orange glow-pulse-ambient pointer-events-none -z-10"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Text Content -->
+<div class="lg:col-span-6 flex flex-col justify-center animate-entrance">
+<div class="flex items-center gap-2 mb-4">
+<span class="text-[#ff5e14] font-bold tracking-wider text-xs uppercase">— ABOUT US</span>
+</div>
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.15] mb-6">
+              Turning Ideas Into <br class="hidden sm:block"/>
+<span class="text-[#ff5e14]">Digital Success.</span>
+</h1>
+<p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
+              We're Nexus Digital Solutions — a modern digital agency helping businesses build, automate and grow with cutting-edge technology and smart strategies.
+            </p>
+<!-- 4 Quick Highlight Badges with subtle staggered load & hover card lift -->
+<div class="grid grid-cols-2 gap-4 max-w-lg">
+<!-- Feature 1 -->
+<div class="flex items-center gap-3 p-3 bg-white border border-slate-100 rounded-xl shadow-sm card-elevate group cursor-default">
+<div class="w-10 h-10 rounded-lg bg-orange-50 group-hover:bg-[#ff5e14]/10 flex items-center justify-center text-[#ff5e14] shrink-0 transition-colors duration-300">
+<i class="fa-solid fa-rocket text-lg group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-900 leading-tight">Innovative</p>
+<p class="text-[11px] text-slate-500 leading-tight">Solutions</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex items-center gap-3 p-3 bg-white border border-slate-100 rounded-xl shadow-sm card-elevate group cursor-default">
+<div class="w-10 h-10 rounded-lg bg-orange-50 group-hover:bg-[#ff5e14]/10 flex items-center justify-center text-[#ff5e14] shrink-0 transition-colors duration-300">
+<i class="fa-solid fa-users text-lg group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-900 leading-tight">Client</p>
+<p class="text-[11px] text-slate-500 leading-tight">Focused</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="flex items-center gap-3 p-3 bg-white border border-slate-100 rounded-xl shadow-sm card-elevate group cursor-default">
+<div class="w-10 h-10 rounded-lg bg-orange-50 group-hover:bg-[#ff5e14]/10 flex items-center justify-center text-[#ff5e14] shrink-0 transition-colors duration-300">
+<i class="fa-solid fa-shield-halved text-lg group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-900 leading-tight">Reliable</p>
+<p class="text-[11px] text-slate-500 leading-tight">Partner</p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="flex items-center gap-3 p-3 bg-white border border-slate-100 rounded-xl shadow-sm card-elevate group cursor-default">
+<div class="w-10 h-10 rounded-lg bg-orange-50 group-hover:bg-[#ff5e14]/10 flex items-center justify-center text-[#ff5e14] shrink-0 transition-colors duration-300">
+<i class="fa-solid fa-chart-line text-lg group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-900 leading-tight">Long-Term</p>
+<p class="text-[11px] text-slate-500 leading-tight">Growth</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Hero Office Visual -->
+<div class="lg:col-span-6 relative animate-entrance delay-200">
+<div class="absolute -inset-4 bg-gradient-to-tr from-[#ff5e14]/25 via-orange-400/10 to-transparent rounded-3xl blur-2xl pointer-events-none -z-10 glow-pulse-ambient"></div>
+<div class="relative rounded-3xl overflow-hidden group" style="mask-image: radial-gradient(rgb(0, 0, 0) 60%, rgba(0, 0, 0, 0) 95%);">
+<!-- Workspace Atmosphere Image -->
+<img loading="eager" decoding="sync" fetchpriority="high" alt="Nexus Modern Agency Office Workspace" class="w-full h-[420px] object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90" src="/images/about_3d_hero_nobg.webp"/>
+<!-- Overlay Gradient for Depth -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
+<!-- Ambient Branding Overlay on Wall -->
+<div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-lg border border-white/50 transition-all duration-300 hover:bg-white">
+<div class="w-6 h-6 rounded-md bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xs">
+<i class="fa-solid fa-cube"></i>
+</div>
+<div class="leading-none">
+<span class="text-xs font-bold text-slate-900 tracking-tight">NEXUS</span>
+<span class="block text-[7px] text-slate-500 font-bold uppercase tracking-wider">Digital Solutions</span>
+</div>
+</div>
+<!-- Angled Handwritten Quote Card in Corner with Ambient Floating Loop -->
+<div class="absolute bottom-6 right-6 max-w-[260px] bg-slate-950/90 backdrop-blur-md text-white p-5 rounded-2xl border border-[#ff5e14]/40 shadow-xl floating-hero-badge transition-all duration-300 hover:border-[#ff5e14] hover:shadow-2xl">
+<p class="font-handwriting text-2xl text-orange-400 font-bold leading-tight -rotate-1 mb-1">
+                  More Than Just a Service
+                </p>
+<p class="text-xs text-slate-300 font-normal leading-relaxed">
+                  We build digital solutions that create real value.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AboutHeroSection -->
+<!-- BEGIN: OurMissionSection -->
+<section class="py-16 lg:py-24 bg-slate-50/70 border-y border-slate-100 relative">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- Left Visual with Floating Service Badges -->
+<div class="lg:col-span-6 relative flex items-center justify-center floating-laptop-node">
+<div class="relative rounded-3xl overflow-hidden group shadow-xl" style="mask-image: radial-gradient(ellipse at center, black 65%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse at center, black 65%, transparent 100%);">
+<img loading="lazy" decoding="async" alt="Futuristic 3D tech workstation scene with modern laptop and glowing nodes" class="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-105" src="/images/img_ab9a097e.webp"/>
+</div>
+<!-- Floating Services Menu Card with Smooth Interactive Hover -->
+<div class="absolute -right-4 sm:-right-6 bottom-6 sm:bottom-10 z-20 bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-white/80 shadow-2xl space-y-2.5 min-w-[200px] transition-all duration-300 hover:shadow-[#ff5e14]/25 hover:-translate-y-1">
+<div class="flex items-center gap-3 group/item hover:text-[#ff5e14] transition-colors cursor-pointer p-1 rounded-lg hover:bg-orange-50/60">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img loading="lazy" decoding="async" alt="Development Icon" class="w-full h-full object-cover group-hover/item:scale-110 transition-transform duration-300" src="/images/img_8142ab6f.webp"/>
+</div>
+<span class="text-xs font-bold text-slate-800 group-hover/item:text-[#ff5e14] transition-colors">Development</span>
+</div>
+<div class="flex items-center gap-3 group/item hover:text-[#ff5e14] transition-colors cursor-pointer p-1 rounded-lg hover:bg-orange-50/60">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img loading="lazy" decoding="async" alt="Marketing Icon" class="w-full h-full object-cover group-hover/item:scale-110 transition-transform duration-300" src="/images/img_3d604779.webp"/>
+</div>
+<span class="text-xs font-bold text-slate-800 group-hover/item:text-[#ff5e14] transition-colors">Marketing</span>
+</div>
+<div class="flex items-center gap-3 group/item hover:text-[#ff5e14] transition-colors cursor-pointer p-1 rounded-lg hover:bg-orange-50/60">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img loading="lazy" decoding="async" alt="Automation Icon" class="w-full h-full object-cover group-hover/item:scale-110 transition-transform duration-300" src="/images/placeholder.webp"/>
+</div>
+<span class="text-xs font-bold text-slate-800 group-hover/item:text-[#ff5e14] transition-colors">Automation</span>
+</div>
+<div class="flex items-center gap-3 group/item hover:text-[#ff5e14] transition-colors cursor-pointer p-1 rounded-lg hover:bg-orange-50/60">
+<div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img loading="lazy" decoding="async" alt="Support Icon" class="w-full h-full object-cover group-hover/item:scale-110 transition-transform duration-300" src="/images/img_e8ead408.webp"/>
+</div>
+<span class="text-xs font-bold text-slate-800 group-hover/item:text-[#ff5e14] transition-colors">Support</span>
+</div>
+</div>
+</div>
+<!-- Right Content Block -->
+<div class="lg:col-span-6 animate-entrance delay-150">
+<span class="text-[#ff5e14] font-bold tracking-wider text-xs uppercase mb-3 block">— OUR MISSION</span>
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight mb-6">
+              Empowering Businesses Through <span class="text-[#ff5e14]">Technology.</span>
+</h2>
+<div class="space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base mb-8">
+<p class="">
+                Our mission is simple — to help businesses of all sizes leverage the power of modern technology, AI and digital marketing to achieve sustainable growth.
+              </p>
+<p class="">
+                We combine creativity, technical expertise and data-driven strategies to deliver solutions that don't just look good, but actually work.
+              </p>
+</div>
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#ff5e14] text-[#ff5e14] hover:bg-[#ff5e14] hover:text-white font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#ff5e14]/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#ff5e14]" href="#">
+              Our Solutions
+              <i class="fa-solid fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- END: OurMissionSection -->
+<!-- BEGIN: OurValuesSection -->
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Column Intro -->
+<div class="lg:col-span-4 animate-entrance">
+<span class="text-[#ff5e14] font-bold tracking-wider text-xs uppercase mb-2 block">OUR VALUES</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mb-4">
+              What Drives <span class="text-[#ff5e14]">Us.</span>
+</h2>
+<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Our values shape how we work, how we build and how we support our clients.
+            </p>
+</div>
+<!-- Right Column 4 Pillar Cards -->
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Value 1: Innovation -->
+<div class="flex flex-col items-start p-4 rounded-2xl border border-transparent hover:border-slate-200/80 bg-white hover:bg-slate-50/80 transition-all duration-300 card-elevate group">
+<div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5e14] group-hover:bg-[#ff5e14] group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors duration-300">
+<i class="fa-regular fa-lightbulb group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<h3 class="text-base font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors mb-2">Innovation</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+                We stay ahead with modern tools and creative ideas.
+              </p>
+</div>
+<!-- Value 2: Collaboration -->
+<div class="flex flex-col items-start p-4 rounded-2xl border border-transparent hover:border-slate-200/80 bg-white hover:bg-slate-50/80 transition-all duration-300 card-elevate group">
+<div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5e14] group-hover:bg-[#ff5e14] group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors duration-300">
+<i class="fa-solid fa-people-group group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<h3 class="text-base font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors mb-2">Collaboration</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+                Your goals are our goals. We work as one team with you.
+              </p>
+</div>
+<!-- Value 3: Integrity -->
+<div class="flex flex-col items-start p-4 rounded-2xl border border-transparent hover:border-slate-200/80 bg-white hover:bg-slate-50/80 transition-all duration-300 card-elevate group">
+<div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5e14] group-hover:bg-[#ff5e14] group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors duration-300">
+<i class="fa-solid fa-shield-halved group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<h3 class="text-base font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors mb-2">Integrity</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+                Honest communication, transparent process, real results.
+              </p>
+</div>
+<!-- Value 4: Growth -->
+<div class="flex flex-col items-start p-4 rounded-2xl border border-transparent hover:border-slate-200/80 bg-white hover:bg-slate-50/80 transition-all duration-300 card-elevate group">
+<div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5e14] group-hover:bg-[#ff5e14] group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors duration-300">
+<i class="fa-solid fa-arrow-trend-up group-hover:scale-110 transition-transform duration-300"></i>
+</div>
+<h3 class="text-base font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors mb-2">Growth</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+                We build solutions that grow with your business.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: OurValuesSection -->
+<!-- BEGIN: ByTheNumbersDarkSection -->
+<section class="relative bg-[#0B0F17] py-20 text-white overflow-hidden">
+<!-- Angled orange illumination overlay -->
+<div class="absolute inset-y-0 right-0 w-1/3 dark-glow pointer-events-none glow-pulse-ambient"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Label & Title -->
+<div class="lg:col-span-4 animate-entrance">
+<span class="text-[#ff5e14] font-bold tracking-wider text-xs uppercase mb-2 block">BY THE NUMBERS</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+              Our Impact <br/>
+<span class="text-[#ff5e14]">in Numbers.</span>
+</h2>
+<p class="text-slate-400 text-sm leading-relaxed">
+              Real results. Happy clients.<br/>
+              A growing journey.
+            </p>
+</div>
+<!-- Right 4 Key Metrics -->
+<div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-6">
+<!-- Metric 1 -->
+<div class="border-l border-slate-800 hover:border-[#ff5e14] pl-4 sm:pl-6 transition-colors duration-300 group">
+<p class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#ff5e14] group-hover:scale-105 inline-block transition-transform duration-300 mb-1">100+</p>
+<p class="text-xs text-slate-300 font-medium group-hover:text-white transition-colors">Projects Completed</p>
+</div>
+<!-- Metric 2 -->
+<div class="border-l border-slate-800 hover:border-[#ff5e14] pl-4 sm:pl-6 transition-colors duration-300 group">
+<p class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#ff5e14] group-hover:scale-105 inline-block transition-transform duration-300 mb-1">50+</p>
+<p class="text-xs text-slate-300 font-medium group-hover:text-white transition-colors">Happy Clients</p>
+</div>
+<!-- Metric 3 -->
+<div class="border-l border-slate-800 hover:border-[#ff5e14] pl-4 sm:pl-6 transition-colors duration-300 group">
+<p class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#ff5e14] group-hover:scale-105 inline-block transition-transform duration-300 mb-1">5+</p>
+<p class="text-xs text-slate-300 font-medium group-hover:text-white transition-colors">Years of Experience</p>
+</div>
+<!-- Metric 4 -->
+<div class="border-l border-slate-800 hover:border-[#ff5e14] pl-4 sm:pl-6 transition-colors duration-300 group">
+<p class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#ff5e14] group-hover:scale-105 inline-block transition-transform duration-300 mb-1">98%</p>
+<p class="text-xs text-slate-300 font-medium group-hover:text-white transition-colors">Client Satisfaction</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ByTheNumbersDarkSection -->
+<!-- BEGIN: OurTeamSection -->
+<section class="py-20 lg:py-28 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Team Header & Meet CTA -->
+<div class="lg:col-span-4 animate-entrance">
+<span class="text-[#ff5e14] font-bold tracking-wider text-xs uppercase mb-2 block">— OUR TEAM</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mb-4">
+              The People Behind <br/>
+<span class="text-[#ff5e14]">Nexus.</span>
+</h2>
+<p class="text-slate-600 text-sm leading-relaxed mb-8">
+              We're a team of developers, designers, marketers and problem solvers — united by a passion for technology and a commitment to your success.
+            </p>
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#ff5e14] text-[#ff5e14] hover:bg-[#ff5e14] hover:text-white font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#ff5e14]/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#ff5e14]" href="#">
+              Meet Our Team
+              <i class="fa-solid fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+</a>
+</div>
+<!-- Team Cards Grid -->
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Member 1: Muhammad Usman -->
+<div class="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-[#ff5e14]/40 transition-all duration-300 flex flex-col card-elevate">
+<div class="aspect-[4/5] bg-slate-100 overflow-hidden relative">
+<img loading="lazy" decoding="async" alt="Muhammad Usman - Founder &amp; CEO" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500 grayscale group-hover:grayscale-0" src="/images/img_165fdfaa.webp"/>
+</div>
+<div class="p-4 flex flex-col justify-between flex-grow">
+<div>
+<h4 class="text-sm font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors">Muhammad Usman</h4>
+<p class="text-[11px] text-slate-500 font-medium">Founder &amp; CEO</p>
+</div>
+<a aria-label="LinkedIn profile of Muhammad Usman" class="mt-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#ff5e14] text-white text-[11px] hover:bg-[#ea580c] hover:scale-110 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5e14]" href="#">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+</div>
+</div>
+<!-- Member 2: Ali Raza -->
+<div class="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-[#ff5e14]/40 transition-all duration-300 flex flex-col card-elevate">
+<div class="aspect-[4/5] bg-slate-100 overflow-hidden relative">
+<img loading="lazy" decoding="async" alt="Ali Raza - Lead Developer" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500 grayscale group-hover:grayscale-0" src="/images/img_f1aa027f.webp"/>
+</div>
+<div class="p-4 flex flex-col justify-between flex-grow">
+<div>
+<h4 class="text-sm font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors">Ali Raza</h4>
+<p class="text-[11px] text-slate-500 font-medium">Lead Developer</p>
+</div>
+<a aria-label="LinkedIn profile of Ali Raza" class="mt-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#ff5e14] text-white text-[11px] hover:bg-[#ea580c] hover:scale-110 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5e14]" href="#">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+</div>
+</div>
+<!-- Member 3: Ayesha Khan -->
+<div class="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-[#ff5e14]/40 transition-all duration-300 flex flex-col card-elevate">
+<div class="aspect-[4/5] bg-slate-100 overflow-hidden relative">
+<img loading="lazy" decoding="async" alt="Ayesha Khan - UI/UX Designer" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500 grayscale group-hover:grayscale-0" src="/images/img_9c3d65ec.webp"/>
+</div>
+<div class="p-4 flex flex-col justify-between flex-grow">
+<div>
+<h4 class="text-sm font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors">Ayesha Khan</h4>
+<p class="text-[11px] text-slate-500 font-medium">UI/UX Designer</p>
+</div>
+<a aria-label="LinkedIn profile of Ayesha Khan" class="mt-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#ff5e14] text-white text-[11px] hover:bg-[#ea580c] hover:scale-110 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5e14]" href="#">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+</div>
+</div>
+<!-- Member 4: Hassan Ali -->
+<div class="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-[#ff5e14]/40 transition-all duration-300 flex flex-col card-elevate">
+<div class="aspect-[4/5] bg-slate-100 overflow-hidden relative">
+<img loading="lazy" decoding="async" alt="Hassan Ali - Digital Marketer" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500 grayscale group-hover:grayscale-0" src="/images/img_783ac3ae.webp"/>
+</div>
+<div class="p-4 flex flex-col justify-between flex-grow">
+<div>
+<h4 class="text-sm font-bold text-slate-900 group-hover:text-[#ff5e14] transition-colors">Hassan Ali</h4>
+<p class="text-[11px] text-slate-500 font-medium">Digital Marketer</p>
+</div>
+<a aria-label="LinkedIn profile of Hassan Ali" class="mt-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#ff5e14] text-white text-[11px] hover:bg-[#ea580c] hover:scale-110 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5e14]" href="#">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: OurTeamSection -->
+<!-- BEGIN: PreFooterBanner -->
+<section class="pb-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-orange-50 via-orange-100/70 to-orange-200/80 p-8 sm:p-12 lg:p-14 border border-orange-200/60 shadow-lg transition-all duration-300 hover:shadow-xl">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+<!-- Text Info -->
+<div class="max-w-2xl">
+<span class="text-[#ff5e14] font-bold tracking-wider text-xs uppercase mb-2 block">— LET'S BUILD TOGETHER</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mb-2">
+                Ready to <span class="text-[#ff5e14]">Work With Us?</span>
+</h2>
+<p class="text-slate-700 text-sm sm:text-base">
+                Let's turn your idea into a powerful digital solution.
+              </p>
+</div>
+<!-- Action Button & Contacts -->
+<div class="flex flex-col items-start lg:items-end gap-5">
+<a class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold tracking-wider uppercase shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#ff5e14]" href="#">
+                Get a Free Consultation
+                <i class="fa-solid fa-arrow-right text-xs text-orange-400"></i>
+</a>
+<div class="flex flex-wrap items-center gap-6 text-xs text-slate-700 font-medium">
+<a class="inline-flex items-center gap-2 hover:text-[#ff5e14] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5e14] rounded-md px-1 py-0.5" href="mailto:hello@nexusdigital.com">
+<i class="fa-solid fa-envelope text-[#ff5e14]"></i>
+                  hello@nexusdigital.com
+                </a>
+<a class="inline-flex items-center gap-2 hover:text-[#ff5e14] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5e14] rounded-md px-1 py-0.5" href="tel:+923001234567">
+<i class="fa-solid fa-phone text-[#ff5e14]"></i>
+                  +92 300 1234567
+                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: PreFooterBanner -->
+</main>
+<!-- BEGIN: MainFooter -->
+<Footer />
+<!-- END: MainFooter -->
+</body></html>

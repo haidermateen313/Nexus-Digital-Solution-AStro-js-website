@@ -1,0 +1,1070 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+---
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Contact Us — Nexus Digital Solutions</title>
+<!-- Tailwind CSS v3 CDN with Forms and Container Queries plugins -->
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script is:inline src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind Configuration -->
+<script is:inline>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5400',
+              'orange-hover': '#E04800',
+              dark: '#0B0F17',
+              navy: '#0E1726',
+              accent: '#6366F1'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          },
+          boxShadow: {
+            'glow-orange': '0 0 25px -5px rgba(255, 84, 0, 0.4)',
+            'card-subtle': '0 4px 20px -2px rgba(0, 0, 0, 0.05)'
+          }
+        }
+      }
+    }
+</script>
+<style data-purpose="custom-layout">
+    .bg-tech-glow {
+      background: radial-gradient(circle at 85% 15%, rgba(255, 84, 0, 0.08) 0%, transparent 60%),
+                  radial-gradient(circle at 10% 50%, rgba(99, 102, 241, 0.04) 0%, transparent 40%);
+    }
+    .hero-glow-right {
+      background: radial-gradient(circle at 75% 45%, rgba(255, 84, 0, 0.12) 0%, rgba(255, 120, 50, 0.03) 50%, transparent 75%);
+    }
+    .map-grid-overlay {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    @keyframes beaconPulse {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      50% { transform: scale(1.4); opacity: 0.3; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    .beacon-ring {
+      animation: beaconPulse 2.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+    }
+    @keyframes floatSubtle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .laptop-float-subtle {
+      animation: floatSubtle 6s ease-in-out infinite;
+    }
+</style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased selection:bg-brand-orange selection:text-white">
+<!-- BEGIN: MainHeader -->
+<Header />
+<!-- END: MainHeader -->
+
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-12 pb-16 md:pt-16 md:pb-24 overflow-hidden bg-tech-glow">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Hero Copy Content -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-orange uppercase">
+<span class="h-0.5 w-6 bg-brand-orange"></span>
+              CONTACT US
+            </div>
+<h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              Let's Build Something <br>
+<span class="text-brand-orange">Great Together.</span>
+</h1>
+<p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+              Have a project in mind, a question, or want an instant project scope estimate? Reach out to our team and let's turn your ideas into high-impact digital solutions.
+            </p>
+<!-- 3 Trust Badges -->
+<div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-slate-200/80">
+<div class="flex items-center gap-3 p-2.5 rounded-xl border border-transparent hover:border-orange-100 hover:bg-orange-50/40 transition-all cursor-default badge-stagger-1">
+<div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-brand-orange shrink-0 shadow-sm">
+<svg class="lucide lucide-clock-3 w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></svg>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-900 leading-tight">Fast Response</h4>
+<p class="text-[11px] text-slate-500 mt-0.5">Within 24 hours</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-xl border border-transparent hover:border-orange-100 hover:bg-orange-50/40 transition-all cursor-default badge-stagger-2">
+<div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-brand-orange shrink-0 shadow-sm">
+<svg class="lucide lucide-users w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path></svg>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-900 leading-tight">Expert Support</h4>
+<p class="text-[11px] text-slate-500 mt-0.5">Real Engineers</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-xl border border-transparent hover:border-orange-100 hover:bg-orange-50/40 transition-all cursor-default badge-stagger-3">
+<div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-brand-orange shrink-0 shadow-sm">
+<svg class="lucide lucide-sparkles w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><circle cx="4" cy="20" r="2"></circle></svg>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-900 leading-tight">Free Consultation</h4>
+<p class="text-[11px] text-slate-500 mt-0.5">No Obligation</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Hero Graphic Workspace Composition -->
+<div class="lg:col-span-6 relative flex justify-center items-center">
+<div class="absolute inset-0 hero-glow-right pointer-events-none -z-10 scale-125"></div>
+<div class="relative w-full max-w-lg flex items-center justify-center hero-3d-wrap" style="perspective: 1000px; transform-style: preserve-3d; background: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; box-shadow: none;">
+<div class="absolute w-80 h-80 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none -z-10 glow-ambient-pulse"></div>
+<img loading="eager" decoding="sync" fetchpriority="high" alt="Nexus 3D digital workstation setup with laptop and smartphone" class="w-full h-auto object-contain select-none transition-all duration-700 laptop-float-subtle hover:scale-105 filter drop-shadow-[0_25px_40px_rgba(255,84,0,0.22)] border-0 outline-none bg-transparent" src="/images/contact_3d_hero_nobg.webp"/>
+<style class="">@keyframes float3d { 0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); } 50% { transform: translateY(-16px) rotateX(4deg) rotateY(-5deg); } }</style></div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+
+<!-- BEGIN: ContactSection with Multi-Step Project Scope Estimator -->
+<section class="py-16 md:py-24 bg-white border-t border-slate-100" id="contact-form">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+<!-- LEFT COLUMN: Contact Form / Interactive Scope Estimator -->
+<div class="lg:col-span-7">
+<div class="mb-6">
+<div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-orange uppercase mb-3">
+<span class="h-0.5 w-6 bg-brand-orange"></span>
+                SEND US A MESSAGE
+              </div>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                We'd Love to Hear <span class="text-brand-orange">From You!</span>
+</h2>
+<p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Send us a direct message, or try our instant interactive project scope estimator to receive budget ranges, milestones, and team pod recommendations immediately.
+              </p>
+</div>
+
+<!-- Mode Switcher Tabs -->
+<div class="bg-slate-100/90 p-1.5 rounded-2xl flex items-center mb-7 border border-slate-200/80 shadow-inner">
+  <button id="modeStandardBtn" onclick="switchContactMode('standard')" type="button" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm">
+    <svg class="lucide lucide-mail w-4 h-4 text-brand-orange" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path></svg>
+    <span class="">Standard Inquiry</span>
+  </button>
+  <button id="modeEstimatorBtn" onclick="switchContactMode('estimator')" type="button" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+    <svg class="lucide lucide-sparkles w-4 h-4 text-brand-orange" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>
+    <span class="">Interactive Estimator</span>
+    <span class="text-[10px] uppercase font-extrabold bg-gradient-to-r from-orange-500 to-amber-500 text-white px-2 py-0.5 rounded-full shadow-xs">Instant</span>
+  </button>
+</div>
+
+<!-- CONTAINER 1: Standard Inquiry Form -->
+<div id="standardInquiryContainer" class="transition-all duration-300">
+  <form class="space-y-4" id="nexusContactForm" onsubmit="handleStandardSubmit(event)">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="sr-only" for="fullName">Full Name</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <svg class="lucide lucide-user w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <input class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-slate-50/40" id="fullName" name="fullName" placeholder="Your Name *" required="" type="text">
+        </div>
+      </div>
+      <div>
+        <label class="sr-only" for="emailAddress">Email Address</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <svg class="lucide lucide-mail w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></svg>
+          </div>
+          <input class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-slate-50/40" id="emailAddress" name="emailAddress" placeholder="Email Address *" required="" type="email">
+        </div>
+      </div>
+      <div>
+        <label class="sr-only" for="phoneNumber">Phone Number</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <svg class="lucide lucide-phone w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
+          <input class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-slate-50/40" id="phoneNumber" name="phoneNumber" placeholder="Phone (Optional)" type="tel">
+        </div>
+      </div>
+      <div>
+        <label class="sr-only" for="serviceSelect">Select Service</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <svg class="lucide lucide-layers w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </div>
+          <select class="w-full pl-10 pr-8 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-slate-50/40 appearance-none" id="serviceSelect" name="serviceSelect">
+            <option value="web-development">Web &amp; Platform Engineering</option>
+            <option value="ai-automation">Custom AI Agents &amp; Automation</option>
+            <option value="mobile-app">Mobile App Development</option>
+            <option value="digital-growth">Full Digital Growth &amp; SEO Suite</option>
+            <option value="other">General Consultation</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div>
+      <label class="sr-only" for="message">Your Message</label>
+      <div class="relative">
+        <div class="absolute top-3.5 left-3.5 pointer-events-none text-slate-400">
+          <svg class="lucide lucide-message-square w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <textarea class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-slate-50/40" id="message" name="message" placeholder="Tell us about your project or inquiry *" required="" rows="4"></textarea>
+      </div>
+    </div>
+    <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <button class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-lg shadow-orange-500/25 transition-all duration-200 group w-full sm:w-auto cursor-pointer btn-shimmer" id="submitBtn" type="submit">
+        <span id="buttonText" class="">Send Message</span>
+        <svg class="lucide lucide-arrow-right w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </button>
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <svg class="lucide lucide-shield-check w-5 h-5 text-slate-400 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span class="">Your information is safe with us.</span>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- CONTAINER 2: Interactive Multi-Step Project Scope Estimator -->
+<div id="interactiveEstimatorContainer" class="hidden transition-all duration-300">
+  <div class="bg-gradient-to-b from-slate-50/70 to-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-sm">
+    <!-- Estimator Step Tracker Header -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+        <span id="stepProgressLabel" class="text-brand-orange uppercase tracking-wider">Step 1 of 4: Project Scope</span>
+        <span id="stepPercentLabel" class="font-semibold text-slate-400">25% Complete</span>
+      </div>
+      <!-- Progress Bar Track -->
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="estimatorProgressBar" class="h-full bg-gradient-to-r from-brand-orange to-amber-500 transition-all duration-500 w-1/4 rounded-full"></div>
+      </div>
+      <!-- Step Pills -->
+      <div class="flex justify-between gap-1 mt-3 text-[10px] sm:text-[11px] font-semibold text-center text-slate-400">
+        <div id="stepIndicator1" class="text-brand-orange font-bold">1. Type</div>
+        <div id="stepIndicator2" class="">2. Features</div>
+        <div id="stepIndicator3" class="">3. Timeline</div>
+        <div id="stepIndicator4" class="">4. Summary</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Project Type & Scale -->
+    <div id="estimatorStep1" class="space-y-5">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">What are you looking to engineer?</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Select the primary core category of your upcoming product.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Option 1: Web Platform -->
+        <button type="button" onclick="selectProjectType('web', 3500, 4800, 'Web Platform / E-Commerce')" class="project-type-card text-left p-3.5 rounded-xl border-2 border-brand-orange bg-orange-50/40 transition-all flex items-start gap-3 relative group">
+          <div class="w-9 h-9 rounded-lg bg-orange-100/80 text-brand-orange flex items-center justify-center shrink-0">
+            <svg class="lucide lucide-globe w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Web Platform / E-Commerce</div>
+            <p class="text-[11px] text-slate-500 leading-tight mt-0.5">Next.js, Headless Shopify, or Web Portals</p>
+          </div>
+        </button>
+
+        <!-- Option 2: Mobile App -->
+        <button type="button" onclick="selectProjectType('mobile', 4500, 6200, 'Mobile App (iOS &amp; Android)')" class="project-type-card text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition-all flex items-start gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:text-brand-orange group-hover:bg-orange-50 transition-colors">
+            <svg class="lucide lucide-smartphone w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect><path d="M12 18h.01"></path></svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Mobile App (iOS &amp; Android)</div>
+            <p class="text-[11px] text-slate-500 leading-tight mt-0.5">Cross-platform React Native / Flutter</p>
+          </div>
+        </button>
+
+        <!-- Option 3: Custom AI Agent -->
+        <button type="button" onclick="selectProjectType('ai', 4000, 5800, 'Custom AI Agent / Automation')" class="project-type-card text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition-all flex items-start gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:text-brand-orange group-hover:bg-orange-50 transition-colors">
+            <svg class="lucide lucide-cpu w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><rect height="16" rx="2" width="16" x="4" y="4"></rect><rect height="6" rx="1" width="6" x="9" y="9"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Custom AI Agent / Automation</div>
+            <p class="text-[11px] text-slate-500 leading-tight mt-0.5">LLM Agents, RAG, and Workflow Bots</p>
+          </div>
+        </button>
+
+        <!-- Option 4: Full Growth Suite -->
+        <button type="button" onclick="selectProjectType('suite', 6000, 8500, 'Full Digital Growth Suite')" class="project-type-card text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition-all flex items-start gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:text-brand-orange group-hover:bg-orange-50 transition-colors">
+            <svg class="lucide lucide-rocket w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Full Digital Growth Suite</div>
+            <p class="text-[11px] text-slate-500 leading-tight mt-0.5">Engineering, GEO/AEO SEO &amp; Brand Suite</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Scope / Scale Selector -->
+      <div class="pt-2">
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">Project Scale &amp; Maturity</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="selectScale('mvp', 1, 'Startup / MVP')" class="scale-btn py-2 px-3 rounded-lg border-2 border-brand-orange bg-orange-50/50 text-slate-900 text-xs font-bold text-center transition-all">
+            Startup / MVP
+          </button>
+          <button type="button" onclick="selectScale('mid', 1.35, 'Growth / Mid-Market')" class="scale-btn py-2 px-3 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-slate-600 text-xs font-bold text-center transition-all">
+            Growth / Mid-Market
+          </button>
+          <button type="button" onclick="selectScale('enterprise', 1.8, 'Enterprise Architecture')" class="scale-btn py-2 px-3 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-slate-600 text-xs font-bold text-center transition-all">
+            Enterprise Scale
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="goToStep(2)" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-md hover:shadow-glow-orange transition-all">
+          <span class="">Next: Core Capabilities</span>
+          <svg class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Core Capabilities & Deliverables -->
+    <div id="estimatorStep2" class="hidden space-y-5">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">Select Essential Capabilities</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Toggle the specific modules and engineering components you need.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <label class="feature-item p-3 rounded-xl border border-slate-200 hover:border-orange-200 hover:bg-orange-50/20 flex items-start gap-3 cursor-pointer transition-all">
+          <input type="checkbox" onchange="toggleFeature('uiux', 800, 1200, 'Custom UI/UX Design System', this.checked)" checked="" class="mt-0.5 rounded text-brand-orange focus:ring-brand-orange">
+          <div class="text-xs">
+            <span class="font-bold text-slate-900 block">Custom UI/UX Design System</span>
+            <span class="text-slate-500 text-[11px]">Bespoke Figma library + design tokens</span>
+          </div>
+        </label>
+
+        <label class="feature-item p-3 rounded-xl border border-slate-200 hover:border-orange-200 hover:bg-orange-50/20 flex items-start gap-3 cursor-pointer transition-all">
+          <input type="checkbox" onchange="toggleFeature('cms', 600, 950, 'CMS / Headless Integration', this.checked)" checked="" class="mt-0.5 rounded text-brand-orange focus:ring-brand-orange">
+          <div class="text-xs">
+            <span class="font-bold text-slate-900 block">CMS / Headless Integration</span>
+            <span class="text-slate-500 text-[11px]">Sanity, Strapi, or Contentful sync</span>
+          </div>
+        </label>
+
+        <label class="feature-item p-3 rounded-xl border border-slate-200 hover:border-orange-200 hover:bg-orange-50/20 flex items-start gap-3 cursor-pointer transition-all">
+          <input type="checkbox" onchange="toggleFeature('aiBot', 1200, 1800, 'AI Chatbot / Workflow Pipeline', this.checked)" class="mt-0.5 rounded text-brand-orange focus:ring-brand-orange">
+          <div class="text-xs">
+            <span class="font-bold text-slate-900 block">AI Chatbot / Workflow Pipeline</span>
+            <span class="text-slate-500 text-[11px]">Knowledgebase bot or auto-actions</span>
+          </div>
+        </label>
+
+        <label class="feature-item p-3 rounded-xl border border-slate-200 hover:border-orange-200 hover:bg-orange-50/20 flex items-start gap-3 cursor-pointer transition-all">
+          <input type="checkbox" onchange="toggleFeature('payments', 750, 1100, 'Payment Gateway &amp; Subscriptions', this.checked)" class="mt-0.5 rounded text-brand-orange focus:ring-brand-orange">
+          <div class="text-xs">
+            <span class="font-bold text-slate-900 block">Payment Gateway &amp; Billing</span>
+            <span class="text-slate-500 text-[11px]">Stripe, LemonSqueezy, recurring tiers</span>
+          </div>
+        </label>
+
+        <label class="feature-item p-3 rounded-xl border border-slate-200 hover:border-orange-200 hover:bg-orange-50/20 flex items-start gap-3 cursor-pointer transition-all">
+          <input type="checkbox" onchange="toggleFeature('seo', 500, 800, 'SEO &amp; Search Infrastructure', this.checked)" checked="" class="mt-0.5 rounded text-brand-orange focus:ring-brand-orange">
+          <div class="text-xs">
+            <span class="font-bold text-slate-900 block">SEO &amp; GEO Engine</span>
+            <span class="text-slate-500 text-[11px]">Technical search &amp; AI answer engine opt.</span>
+          </div>
+        </label>
+
+        <label class="feature-item p-3 rounded-xl border border-slate-200 hover:border-orange-200 hover:bg-orange-50/20 flex items-start gap-3 cursor-pointer transition-all">
+          <input type="checkbox" onchange="toggleFeature('analytics', 450, 700, 'Analytics &amp; CRM Integration', this.checked)" class="mt-0.5 rounded text-brand-orange focus:ring-brand-orange">
+          <div class="text-xs">
+            <span class="font-bold text-slate-900 block">Analytics &amp; CRM Pipeline</span>
+            <span class="text-slate-500 text-[11px]">HubSpot, PostHog, event tracing</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="goToStep(1)" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1">
+          <svg class="lucide lucide-arrow-left w-3.5 h-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          <span class="">Back</span>
+        </button>
+        <button type="button" onclick="goToStep(3)" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-md hover:shadow-glow-orange transition-all">
+          <span class="">Next: Timeline &amp; Speed</span>
+          <svg class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Timeline & Launch Urgency -->
+    <div id="estimatorStep3" class="hidden space-y-5">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">What is your targeted deployment speed?</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Select a delivery velocity that matches your business roadmap.</p>
+      </div>
+
+      <div class="space-y-3">
+        <button type="button" onclick="selectTimeline('fast', 1.2, 'Fast-Track (2–4 Weeks)', '2–4 Weeks')" class="timeline-card w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-orange-50 group-hover:text-brand-orange text-slate-700 flex items-center justify-center shrink-0">
+              <svg class="lucide lucide-zap w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Fast-Track Delivery</div>
+              <p class="text-xs text-slate-500">Dedicated sprints with priority engineering queue</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-full shrink-0">2–4 Weeks</span>
+        </button>
+
+        <button type="button" onclick="selectTimeline('standard', 1.0, 'Standard Delivery (5–8 Weeks)', '5–8 Weeks')" class="timeline-card w-full text-left p-4 rounded-xl border-2 border-brand-orange bg-orange-50/40 transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-orange-100/80 text-brand-orange flex items-center justify-center shrink-0">
+              <svg class="lucide lucide-calendar w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Standard Delivery (Recommended)</div>
+              <p class="text-xs text-slate-500">Balanced milestone architecture and rigorous QA validation</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-brand-orange bg-orange-100 px-3 py-1 rounded-full shrink-0">5–8 Weeks</span>
+        </button>
+
+        <button type="button" onclick="selectTimeline('comprehensive', 0.95, 'Comprehensive Scale (10–14+ Weeks)', '10–14+ Weeks')" class="timeline-card w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 group-hover:bg-orange-50 group-hover:text-brand-orange text-slate-700 flex items-center justify-center shrink-0">
+              <svg class="lucide lucide-shield-alert w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Comprehensive Scale</div>
+              <p class="text-xs text-slate-500">Multi-phase releases with deep stakeholder validation cycles</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-full shrink-0">10–14+ Weeks</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" onclick="goToStep(2)" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1">
+          <svg class="lucide lucide-arrow-left w-3.5 h-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          <span class="">Back</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-md hover:shadow-glow-orange transition-all">
+          <span class="">View Instant Summary</span>
+          <svg class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Summary & Instant Estimate Range with Direct Submission -->
+    <div id="estimatorStep4" class="hidden space-y-5">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-white p-5 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-32 h-32 bg-brand-orange/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-[10px] uppercase font-extrabold tracking-widest text-brand-orange">Estimated Investment Range</span>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5 tracking-tight" id="summaryCostRange">$4,800 – $6,750</div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Transparent scope based on current engineering standards</p>
+          </div>
+          <div class="sm:text-right">
+            <span class="text-[10px] uppercase font-extrabold tracking-wider text-slate-400">Target Timeline</span>
+            <div class="text-lg font-bold text-amber-400 mt-0.5" id="summaryTimeline">5–8 Weeks</div>
+            <span class="text-[10px] text-slate-400" id="summaryScaleBadge">Startup / MVP</span>
+          </div>
+        </div>
+
+        <div class="pt-3">
+          <div class="text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <svg class="lucide lucide-users w-3.5 h-3.5 text-brand-orange" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path></svg>
+            <span class="">Assigned Team Pod</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="teamCompositionBadges">
+            <span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">1 Lead Architect</span>
+            <span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">1 Senior UI/UX Designer</span>
+            <span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">2 Full-Stack Engineers</span>
+            <span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">1 QA Specialist</span>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleEstimatorSubmit(event)" class="space-y-3 pt-1">
+        <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Book Strategy Call With This Scope</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input required="" type="text" id="estimatorName" placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-white">
+          <input required="" type="email" id="estimatorEmail" placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-white">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="tel" id="estimatorPhone" placeholder="Phone Number (Optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-white">
+          <input type="text" id="estimatorCompany" placeholder="Company / Website (Optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-white">
+        </div>
+        <textarea id="estimatorNotes" rows="2" placeholder="Specific notes, integrations, or launch milestones in mind..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all outline-none bg-white"></textarea>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(3)" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1">
+            <svg class="lucide lucide-arrow-left w-3.5 h-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+            <span class="">Modify Scope</span>
+          </button>
+          <button type="submit" id="estimatorSubmitBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-lg shadow-orange-500/25 hover:shadow-glow-orange transition-all cursor-pointer">
+            <span id="estimatorSubmitBtnText" class="">Submit Scope &amp; Book Strategy Call</span>
+            <svg class="lucide lucide-calendar-check w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><rect height="18" rx="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-500 max-w-md bg-slate-900 text-white p-4 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3.5" id="toastNotification">
+<div class="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-white shrink-0 mt-0.5 shadow-glow-orange">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="18"><path d="M20 6 9 17l-5-5"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-white" id="toastTitle">Message Received!</p>
+<p class="text-xs text-slate-300 mt-0.5 leading-relaxed" id="toastDesc">Thank you for reaching out. Our team will contact you within 24 hours.</p>
+</div>
+</div>
+</div>
+
+<!-- RIGHT COLUMN: Contact Information Cards -->
+<div class="lg:col-span-5 space-y-4">
+<!-- Card 1: Our Location -->
+<div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-orange-200/80 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-200 flex items-start gap-4 interactive-card cursor-default group">
+<div class="w-12 h-12 rounded-full bg-brand-orange flex items-center justify-center text-white shrink-0 shadow-md shadow-orange-500/20 group-hover:scale-110 transition-transform duration-200">
+<svg class="lucide lucide-map-pin w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</div>
+<div class="flex-1">
+<h4 class="text-xs uppercase font-bold tracking-wider text-slate-400">Our Location</h4>
+<p class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 group-hover:text-brand-orange transition-colors">Lahore, Pakistan</p>
+<p class="text-xs text-slate-500 mt-0.5">(Serving clients worldwide)</p>
+</div>
+</div>
+
+<!-- Card 2: Email Us -->
+<div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-orange-200/80 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-200 flex items-start gap-4 interactive-card group">
+<div class="w-12 h-12 rounded-full bg-brand-orange flex items-center justify-center text-white shrink-0 shadow-md shadow-orange-500/20 group-hover:scale-110 transition-transform duration-200">
+<svg class="lucide lucide-mail w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></svg>
+</div>
+<div class="flex-1">
+<h4 class="text-xs uppercase font-bold tracking-wider text-slate-400">Email Us</h4>
+<a class="text-sm sm:text-base font-bold text-slate-900 hover:text-brand-orange transition-colors block mt-0.5" href="mailto:hello@nexusdigital.com">
+hello@nexusdigital.com
+</a>
+<p class="text-xs text-slate-500 mt-0.5">We'll reply within 24 hours.</p>
+</div>
+</div>
+
+<!-- Card 3: Call Us -->
+<div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-orange-200/80 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-200 flex items-start gap-4 interactive-card group">
+<div class="w-12 h-12 rounded-full bg-brand-orange flex items-center justify-center text-white shrink-0 shadow-md shadow-orange-500/20 group-hover:scale-110 transition-transform duration-200">
+<svg class="lucide lucide-phone-call w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+</div>
+<div class="flex-1">
+<h4 class="text-xs uppercase font-bold tracking-wider text-slate-400">Call Us</h4>
+<a class="text-sm sm:text-base font-bold text-slate-900 hover:text-brand-orange transition-colors block mt-0.5" href="tel:+923001234567">
++92 300 123 4567
+</a>
+<p class="text-xs text-slate-500 mt-0.5">Mon – Fri, 9:00 AM – 6:00 PM (PKT)</p>
+</div>
+</div>
+
+<!-- Card 4: Follow Us -->
+<div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-orange-200/80 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-200 flex items-start gap-4 interactive-card">
+<div class="w-12 h-12 rounded-full bg-brand-orange flex items-center justify-center text-white shrink-0 shadow-md shadow-orange-500/20">
+<svg class="lucide lucide-share-2 w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+</div>
+<div class="flex-1">
+<h4 class="text-xs uppercase font-bold tracking-wider text-slate-400">Follow Us</h4>
+<div class="flex items-center gap-2 mt-2">
+<a aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-orange-50/80 text-brand-orange border border-orange-200/60 flex items-center justify-center hover:bg-brand-orange hover:text-white hover:border-brand-orange hover:scale-110 active:scale-95 transition-all duration-200 shadow-sm social-bounce-btn" href="#"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg></a>
+<a aria-label="Instagram" class="w-9 h-9 rounded-full bg-orange-50/80 text-brand-orange border border-orange-200/60 flex items-center justify-center hover:bg-brand-orange hover:text-white hover:border-brand-orange hover:scale-110 active:scale-95 transition-all duration-200 shadow-sm social-bounce-btn" href="#"><svg class="w-4 h-4 fill-none stroke-current" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+<a aria-label="Facebook" class="w-9 h-9 rounded-full bg-orange-50/80 text-brand-orange border border-orange-200/60 flex items-center justify-center hover:bg-brand-orange hover:text-white hover:border-brand-orange hover:scale-110 active:scale-95 transition-all duration-200 shadow-sm social-bounce-btn" href="#"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a>
+<a aria-label="YouTube" class="w-9 h-9 rounded-full bg-orange-50/80 text-brand-orange border border-orange-200/60 flex items-center justify-center hover:bg-brand-orange hover:text-white hover:border-brand-orange hover:scale-110 active:scale-95 transition-all duration-200 shadow-sm social-bounce-btn" href="#"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a>
+<a aria-label="X Twitter" class="w-9 h-9 rounded-full bg-orange-50/80 text-brand-orange border border-orange-200/60 flex items-center justify-center hover:bg-brand-orange hover:text-white hover:border-brand-orange hover:scale-110 active:scale-95 transition-all duration-200 shadow-sm social-bounce-btn" href="#"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+</div>
+</div>
+</div>
+
+<!-- Card 5: Immediate Support Banner -->
+<div class="p-5 rounded-2xl border border-orange-200/70 bg-gradient-to-r from-orange-50/50 to-white flex items-center justify-between gap-4 interactive-card group hover:border-brand-orange hover:shadow-lg hover:shadow-orange-500/10 transition-all duration-200">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange shrink-0 group-hover:bg-brand-orange group-hover:text-white transition-all duration-200">
+<svg class="lucide lucide-headphones w-5 h-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 group-hover:text-brand-orange transition-colors">Need Immediate Support?</h4>
+<p class="text-xs text-slate-500">Talk to our team for urgent inquiries.</p>
+</div>
+</div>
+<a class="shrink-0 px-4 py-2 rounded-full border border-brand-orange text-brand-orange text-xs font-semibold hover:bg-brand-orange hover:text-white active:scale-95 transition-all flex items-center gap-1.5 shadow-sm group-hover:shadow-glow-orange" href="tel:+923001234567">
+<span class="">Call Now</span>
+<svg class="lucide lucide-arrow-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ContactSection -->
+
+<!-- BEGIN: OfficeLocationSection -->
+<section class="bg-slate-950 text-white relative overflow-hidden py-16 md:py-20 border-y border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Left Office Information -->
+<div class="lg:col-span-5 space-y-6">
+<div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-orange uppercase hover:scale-105 transition-transform">
+<span class="h-0.5 w-6 bg-brand-orange"></span>
+              FIND US
+            </div>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Our Office <span class="text-brand-orange">Location</span>
+</h2>
+<p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              We're based in Lahore, Pakistan, and work with clients from all around the world. Whether you're nearby or across the globe, we're always just a message away.
+            </p>
+<div class="flex items-start gap-3 text-slate-300">
+<svg class="lucide lucide-map-pin w-5 h-5 text-brand-orange shrink-0 mt-0.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div>
+<p class="text-sm font-semibold text-white">Lahore, Pakistan</p>
+<p class="text-xs text-slate-400">(Serving clients worldwide)</p>
+</div>
+</div>
+<!-- Office Statistics -->
+<div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800">
+<div>
+<div class="text-2xl sm:text-3xl font-extrabold text-brand-orange">100+</div>
+<div class="text-[11px] text-slate-400 mt-1 uppercase font-medium">Projects Completed</div>
+</div>
+<div>
+<div class="text-2xl sm:text-3xl font-extrabold text-brand-orange">50+</div>
+<div class="text-[11px] text-slate-400 mt-1 uppercase font-medium">Happy Clients</div>
+</div>
+<div>
+<div class="text-2xl sm:text-3xl font-extrabold text-brand-orange">5+</div>
+<div class="text-[11px] text-slate-400 mt-1 uppercase font-medium">Years of Experience</div>
+</div>
+</div>
+</div>
+
+<!-- Right Interactive Styled Dark Map Canvas -->
+<div class="lg:col-span-7">
+<div class="relative w-full h-[360px] sm:h-[420px] rounded-3xl bg-slate-900 border border-slate-800 overflow-hidden shadow-2xl group">
+<div class="absolute inset-0 map-grid-overlay opacity-30"></div>
+<svg class="absolute inset-0 w-full h-full opacity-35 stroke-slate-600" fill="none" stroke-width="2">
+<path d="M-50,280 C150,220 300,320 500,260 C700,200 850,340 1000,290" stroke="#475569" stroke-width="4"></path>
+<path d="M220,-20 C240,150 280,300 350,450" stroke="#334155" stroke-width="3"></path>
+<path d="M600,-20 C540,160 480,280 430,450" stroke="#334155" stroke-dasharray="6,6" stroke-width="3"></path>
+<path d="M50,80 L800,380" stroke="#1e293b" stroke-width="2"></path>
+</svg>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 text-[10px] uppercase font-bold tracking-widest text-slate-400/80 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800">
+LIBERTY MARKET
+</div>
+<div class="absolute bottom-12 left-1/3 text-[10px] uppercase font-bold tracking-widest text-slate-400/80 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800">
+MODEL TOWN
+</div>
+<div class="absolute bottom-24 right-12 text-[10px] uppercase font-bold tracking-widest text-slate-400/80 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800 rotate-[-22deg]">
+MAIN BOULEVARD
+</div>
+<div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700 flex flex-col items-center justify-center text-[10px] font-bold text-slate-300 shadow">
+<span class="">N</span>
+<div class="w-1 h-1 rounded-full bg-brand-orange"></div>
+</div>
+<!-- Location Pin -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer transition-transform group-hover:scale-105">
+<div class="mb-2 bg-slate-950/95 border border-slate-700 text-white px-3 py-1.5 rounded-xl shadow-xl backdrop-blur-md text-left flex items-center gap-2 hover:border-brand-orange transition-colors">
+<span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+<div>
+<p class="text-xs font-bold leading-tight">Nexus Digital Solutions</p>
+<p class="text-[10px] text-slate-400">Lahore, Pakistan</p>
+</div>
+</div>
+<div class="relative flex items-center justify-center">
+<div class="w-14 h-14 rounded-full border-2 border-brand-orange/60 absolute beacon-ring pointer-events-none"></div>
+<div class="w-10 h-10 rounded-full bg-brand-orange/30 animate-pulse absolute"></div>
+<div class="w-8 h-8 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-glow-orange border-2 border-white hover:scale-110 transition-transform">
+<svg class="lucide lucide-map-pin w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex flex-col gap-1 bg-slate-900/90 border border-slate-700 rounded-lg p-1 text-slate-300">
+<button class="w-7 h-7 flex items-center justify-center hover:bg-slate-800 rounded font-bold text-sm">+</button>
+<button class="w-7 h-7 flex items-center justify-center hover:bg-slate-800 rounded font-bold text-sm">-</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: OfficeLocationSection -->
+
+<!-- BEGIN: FAQSection -->
+<section class="py-16 md:py-24 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-orange uppercase mb-2">
+<span class="h-0.5 w-6 bg-brand-orange"></span>
+              QUICK QUESTIONS
+            </div>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Frequently Asked Questions
+            </h2>
+<p class="text-slate-600 text-sm mt-1">
+              Can't find what you're looking for? Feel free to contact us directly.
+            </p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-orange hover:text-brand-orange-hover" href="#contact-form">
+<span class="">View All FAQs</span>
+<svg class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="border border-slate-200 rounded-2xl p-5 hover:border-slate-300 transition-all hover:shadow-card-subtle">
+<button class="w-full flex items-center justify-between text-left font-bold text-slate-900 gap-4" onclick="toggleFaq(1)">
+<span class="text-base sm:text-lg">How long does a project take?</span>
+<span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 transition-transform" id="faq-icon-1">
+<svg class="lucide lucide-plus w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</span>
+</button>
+<div class="hidden mt-3 text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100" id="faq-content-1">
+              Project timelines depend on scope and complexity. Standard web applications usually require 4 to 8 weeks, while specialized AI workflows or enterprise platforms take 8 to 14 weeks from planning to deployment.
+            </div>
+</div>
+
+<div class="border border-slate-200 rounded-2xl p-5 hover:border-slate-300 transition-all hover:shadow-card-subtle">
+<button class="w-full flex items-center justify-between text-left font-bold text-slate-900 gap-4" onclick="toggleFaq(2)">
+<span class="text-base sm:text-lg">What are your pricing plans?</span>
+<span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 transition-transform" id="faq-icon-2">
+<svg class="lucide lucide-plus w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</span>
+</button>
+<div class="hidden mt-3 text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100" id="faq-content-2">
+              We offer both milestone-based fixed contract pricing and monthly dedicated engineer retainers. Every quote is transparent with zero hidden costs, custom tailored to your tech stack and requirements.
+            </div>
+</div>
+
+<div class="border border-slate-200 rounded-2xl p-5 hover:border-slate-300 transition-all hover:shadow-card-subtle">
+<button class="w-full flex items-center justify-between text-left font-bold text-slate-900 gap-4" onclick="toggleFaq(3)">
+<span class="text-base sm:text-lg">Do you offer ongoing support?</span>
+<span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 transition-transform" id="faq-icon-3">
+<svg class="lucide lucide-plus w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</span>
+</button>
+<div class="hidden mt-3 text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100" id="faq-content-3">
+              Yes, we provide 24/7 technical maintenance, uptime monitoring, security patching, and ongoing feature development SLAs to keep your products performing optimally post-launch.
+            </div>
+</div>
+
+<div class="border border-slate-200 rounded-2xl p-5 hover:border-slate-300 transition-all hover:shadow-card-subtle">
+<button class="w-full flex items-center justify-between text-left font-bold text-slate-900 gap-4" onclick="toggleFaq(4)">
+<span class="text-base sm:text-lg">Can I get a custom solution?</span>
+<span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 transition-transform" id="faq-icon-4">
+<svg class="lucide lucide-plus w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</span>
+</button>
+<div class="hidden mt-3 text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100" id="faq-content-4">
+              Absolutely. Everything we engineer is built specifically around your brand and business architecture — whether that's custom AI agents, headless web platforms, or bespoke internal automation tools.
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FAQSection -->
+
+<!-- BEGIN: PreFooterBanner -->
+<section class="relative bg-slate-950 text-white overflow-hidden py-14 md:py-16">
+<div class="absolute inset-0 opacity-40 pointer-events-none">
+<div class="absolute -right-16 -top-24 w-96 h-96 bg-brand-orange/30 rounded-full blur-3xl"></div>
+<div class="absolute -left-16 -bottom-24 w-96 h-96 bg-brand-orange/20 rounded-full blur-3xl"></div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+<div class="space-y-2">
+<div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-orange uppercase">
+<span class="h-0.5 w-6 bg-brand-orange"></span>
+              READY TO START?
+            </div>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Turn Your Idea Into a <span class="text-brand-orange">Success Story.</span>
+</h2>
+<p class="text-slate-400 text-sm sm:text-base max-w-xl">
+              Let's discuss your goals and find the perfect digital solution for your business.
+            </p>
+</div>
+<div class="shrink-0">
+<a class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-glow-orange hover:scale-105 transition-all duration-200 btn-shimmer" href="#contact-form">
+<span class="">Get a Free Consultation</span>
+<svg class="lucide lucide-arrow-right w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- END: PreFooterBanner -->
+</main>
+
+<!-- BEGIN: MainFooter -->
+<Footer />
+<!-- END: MainFooter -->
+
+<!-- BEGIN: InteractiveScripts -->
+<script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+
+    function toggleFaq(index) {
+      const content = document.getElementById(`faq-content-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      if (!content || !icon) return;
+      const isHidden = content.classList.contains('hidden');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-45', 'bg-brand-orange', 'text-white');
+        icon.classList.remove('bg-slate-100', 'text-slate-600');
+      } else {
+        content.classList.add('hidden');
+        icon.classList.remove('rotate-45', 'bg-brand-orange', 'text-white');
+        icon.classList.add('bg-slate-100', 'text-slate-600');
+      }
+    }
+
+    const estimatorState = {
+      currentStep: 1,
+      projectType: 'web',
+      projectTypeName: 'Web Platform / E-Commerce',
+      baseMin: 3500,
+      baseMax: 4800,
+      scaleMultiplier: 1.0,
+      scaleName: 'Startup / MVP',
+      timelineMultiplier: 1.0,
+      timelineRange: '5–8 Weeks',
+      timelineName: 'Standard Delivery (5–8 Weeks)',
+      features: {
+        uiux: { active: true, min: 800, max: 1200, name: 'Custom UI/UX Design System' },
+        cms: { active: true, min: 600, max: 950, name: 'CMS / Headless Integration' },
+        aiBot: { active: false, min: 1200, max: 1800, name: 'AI Chatbot / Workflow Pipeline' },
+        payments: { active: false, min: 750, max: 1100, name: 'Payment Gateway & Subscriptions' },
+        seo: { active: true, min: 500, max: 800, name: 'SEO & Search Infrastructure' },
+        analytics: { active: false, min: 450, max: 700, name: 'Analytics & CRM Integration' }
+      }
+    };
+
+    function switchContactMode(mode) {
+      const standardContainer = document.getElementById('standardInquiryContainer');
+      const estimatorContainer = document.getElementById('interactiveEstimatorContainer');
+      const standardBtn = document.getElementById('modeStandardBtn');
+      const estimatorBtn = document.getElementById('modeEstimatorBtn');
+
+      if (mode === 'standard') {
+        standardContainer.classList.remove('hidden');
+        estimatorContainer.classList.add('hidden');
+        standardBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm";
+        estimatorBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+      } else {
+        standardContainer.classList.add('hidden');
+        estimatorContainer.classList.remove('hidden');
+        estimatorBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm";
+        standardBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+        updateEstimateCalculation();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function goToStep(step) {
+      estimatorState.currentStep = step;
+      for (let i = 1; i <= 4; i++) {
+        const stepEl = document.getElementById(`estimatorStep${i}`);
+        const indEl = document.getElementById(`stepIndicator${i}`);
+        if (i === step) {
+          stepEl.classList.remove('hidden');
+          indEl.className = "text-brand-orange font-bold";
+        } else {
+          stepEl.classList.add('hidden');
+          indEl.className = i < step ? "text-slate-700 font-semibold" : "text-slate-400";
+        }
+      }
+      const percent = (step / 4) * 100;
+      document.getElementById('estimatorProgressBar').style.width = `${percent}%`;
+      document.getElementById('stepPercentLabel').innerText = `${percent}% Complete`;
+      
+      const stepTitles = [
+        "Step 1 of 4: Project Scope",
+        "Step 2 of 4: Core Capabilities",
+        "Step 3 of 4: Timeline & Urgency",
+        "Step 4 of 4: Summary & Strategy Booking"
+      ];
+      document.getElementById('stepProgressLabel').innerText = stepTitles[step - 1];
+
+      if (step === 4) {
+        updateEstimateCalculation();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectProjectType(type, min, max, label) {
+      estimatorState.projectType = type;
+      estimatorState.baseMin = min;
+      estimatorState.baseMax = max;
+      estimatorState.projectTypeName = label;
+
+      const cards = document.querySelectorAll('.project-type-card');
+      cards.forEach(card => {
+        card.classList.remove('border-2', 'border-brand-orange', 'bg-orange-50/40');
+        card.classList.add('border-slate-200', 'bg-white');
+      });
+      event.currentTarget.classList.remove('border-slate-200', 'bg-white');
+      event.currentTarget.classList.add('border-2', 'border-brand-orange', 'bg-orange-50/40');
+      updateEstimateCalculation();
+    }
+
+    function selectScale(scaleKey, multiplier, label) {
+      estimatorState.scaleMultiplier = multiplier;
+      estimatorState.scaleName = label;
+
+      const buttons = document.querySelectorAll('.scale-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('border-2', 'border-brand-orange', 'bg-orange-50/50', 'text-slate-900');
+        btn.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+      });
+      event.currentTarget.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+      event.currentTarget.classList.add('border-2', 'border-brand-orange', 'bg-orange-50/50', 'text-slate-900');
+      updateEstimateCalculation();
+    }
+
+    function toggleFeature(key, min, max, label, isActive) {
+      if (!estimatorState.features[key]) {
+        estimatorState.features[key] = { active: isActive, min, max, name: label };
+      } else {
+        estimatorState.features[key].active = isActive;
+      }
+      updateEstimateCalculation();
+    }
+
+    function selectTimeline(key, multiplier, name, range) {
+      estimatorState.timelineMultiplier = multiplier;
+      estimatorState.timelineName = name;
+      estimatorState.timelineRange = range;
+
+      const cards = document.querySelectorAll('.timeline-card');
+      cards.forEach(card => {
+        card.classList.remove('border-2', 'border-brand-orange', 'bg-orange-50/40');
+        card.classList.add('border-slate-200', 'bg-white');
+      });
+      event.currentTarget.classList.remove('border-slate-200', 'bg-white');
+      event.currentTarget.classList.add('border-2', 'border-brand-orange', 'bg-orange-50/40');
+      updateEstimateCalculation();
+    }
+
+    function updateEstimateCalculation() {
+      let featureMin = 0;
+      let featureMax = 0;
+      let activeFeatureCount = 0;
+
+      for (const k in estimatorState.features) {
+        if (estimatorState.features[k].active) {
+          featureMin += estimatorState.features[k].min;
+          featureMax += estimatorState.features[k].max;
+          activeFeatureCount++;
+        }
+      }
+
+      const totalMin = Math.round(((estimatorState.baseMin + featureMin) * estimatorState.scaleMultiplier * estimatorState.timelineMultiplier) / 50) * 50;
+      const totalMax = Math.round(((estimatorState.baseMax + featureMax) * estimatorState.scaleMultiplier * estimatorState.timelineMultiplier) / 50) * 50;
+
+      const costEl = document.getElementById('summaryCostRange');
+      const timelineEl = document.getElementById('summaryTimeline');
+      const scaleEl = document.getElementById('summaryScaleBadge');
+      const teamEl = document.getElementById('teamCompositionBadges');
+
+      if (costEl) costEl.innerText = `$${totalMin.toLocaleString()} – $${totalMax.toLocaleString()}`;
+      if (timelineEl) timelineEl.innerText = estimatorState.timelineRange;
+      if (scaleEl) scaleEl.innerText = `${estimatorState.projectTypeName} • ${estimatorState.scaleName}`;
+
+      if (teamEl) {
+        let teamHtml = `<span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">1 Lead Architect</span>
+        <span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">1 Senior UI Designer</span>`;
+
+        if (estimatorState.projectType === 'ai') {
+          teamHtml += `<span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">2 AI/LLM Workflow Engineers</span>`;
+        } else if (estimatorState.projectType === 'mobile') {
+          teamHtml += `<span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">2 Mobile Engineers</span>`;
+        } else {
+          teamHtml += `<span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">2 Full-Stack Engineers</span>`;
+        }
+
+        if (estimatorState.scaleMultiplier > 1.2 || activeFeatureCount > 3) {
+          teamHtml += `<span class="text-[11px] bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-slate-200">1 QA Specialist</span>`;
+        }
+        teamEl.innerHTML = teamHtml;
+      }
+    }
+
+    function showToast(title, description) {
+      const toast = document.getElementById('toastNotification');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastDesc = document.getElementById('toastDesc');
+      if (toastTitle && title) toastTitle.innerText = title;
+      if (toastDesc && description) toastDesc.innerText = description;
+      if (toast) {
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 4500);
+      }
+    }
+
+    function handleStandardSubmit(event) {
+      event.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const text = document.getElementById('buttonText');
+      const name = document.getElementById('fullName').value;
+      
+      btn.disabled = true;
+      text.innerText = 'Sending...';
+      
+      setTimeout(() => {
+        btn.disabled = false;
+        text.innerText = 'Send Message';
+        document.getElementById('nexusContactForm').reset();
+        showToast('Message Sent!', `Thank you ${name}. Our lead engineering team will get back to you within 24 hours.`);
+      }, 900);
+    }
+
+    function handleEstimatorSubmit(event) {
+      event.preventDefault();
+      const btn = document.getElementById('estimatorSubmitBtn');
+      const text = document.getElementById('estimatorSubmitBtnText');
+      const name = document.getElementById('estimatorName').value;
+      
+      btn.disabled = true;
+      text.innerText = 'Reserving Strategy Call...';
+      
+      setTimeout(() => {
+        btn.disabled = false;
+        text.innerText = 'Submit Scope & Book Strategy Call';
+        showToast('Scope Received & Booked!', `Thank you ${name}. Your ${estimatorState.projectTypeName} scope has been received. Our team will contact you with a customized roadmap.`);
+        goToStep(1);
+      }, 1000);
+    }
+</script>
+
+
+
+
+
+</body></html>

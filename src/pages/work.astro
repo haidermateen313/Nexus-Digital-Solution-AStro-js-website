@@ -1,0 +1,975 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+---
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Work - Nexus Digital Solutions</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script is:inline>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5400',
+              'orange-hover': '#E04800',
+              dark: '#0B0F17',
+              surface: '#111622',
+              border: '#E2E8F0',
+              muted: '#64748B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-typography">
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+  </style>
+<style data-purpose="card-effects">
+    /* Subtle hero floating & ambient glow */
+    @keyframes heroFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes ambientGlow {
+      0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.75;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-floating-render {
+      animation: heroFloat 7s ease-in-out infinite;
+    }
+
+    .hero-glow-pulse {
+      animation: ambientGlow 6s ease-in-out infinite;
+    }
+
+    .animate-hero-fade {
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Staggered animation delays for hero elements */
+    .stagger-1 { animation-delay: 0.05s; }
+    .stagger-2 { animation-delay: 0.15s; }
+    .stagger-3 { animation-delay: 0.25s; }
+    .stagger-4 { animation-delay: 0.35s; }
+
+    /* Portfolio card hover micro-interactions */
+    .portfolio-card {
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.35s ease;
+      will-change: transform, box-shadow;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(255, 84, 0, 0.07), 0 10px 18px -6px rgba(0, 0, 0, 0.08);
+      border-color: rgba(255, 84, 0, 0.35);
+    }
+    .portfolio-card .project-thumb {
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .portfolio-card:hover .project-thumb {
+      transform: scale(1.05);
+    }
+
+    /* Animated arrow translation */
+    .case-study-arrow {
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: inline-block;
+    }
+    .portfolio-card:hover .case-study-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Modal Animation Transition Styles */
+    #case-study-modal {
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+    }
+    #case-study-modal-container {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    #case-study-modal.modal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #case-study-modal.modal-hidden #case-study-modal-container {
+      transform: scale(0.95) translateY(12px);
+      opacity: 0;
+    }
+    #case-study-modal.modal-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #case-study-modal.modal-visible #case-study-modal-container {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Custom scrollbar for modal */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Accessible focus ring style */
+    a:focus-visible, button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #FF5400;
+    }
+
+    /* Accessibility: Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-floating-render,
+      .hero-glow-pulse,
+      .animate-hero-fade {
+        animation: none !important;
+      }
+      .portfolio-card,
+      .portfolio-card:hover,
+      .project-thumb,
+      .case-study-arrow,
+      #case-study-modal,
+      #case-study-modal-container {
+        transition-duration: 0.01ms !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased overflow-x-hidden">
+<!-- BEGIN: MainHeader -->
+<Header />
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="pt-12 pb-16 lg:pt-16 lg:pb-24 overflow-hidden relative" data-purpose="hero-work">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Hero Left Column -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#FF5400] animate-hero-fade stagger-1">
+<span class="w-5 h-0.5 bg-[#FF5400] mr-2"></span>
+              OUR WORK
+            </div>
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.1] animate-hero-fade stagger-2">
+              Real Projects. <br/>
+<span class="text-[#FF5400]">Real Results.</span>
+</h1>
+<p class="text-base sm:text-lg text-slate-600 max-w-xl font-normal leading-relaxed animate-hero-fade stagger-3">
+              We build modern websites, mobile apps and digital solutions that help businesses grow. Explore some of our recent work and see how we turn ideas into powerful digital experiences.
+            </p>
+<!-- Hero Quick Stats Row -->
+<div class="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-slate-100 animate-hero-fade stagger-4">
+<div class="flex items-center space-x-3 group cursor-default">
+<div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center text-[#FF5400] shrink-0 transition-transform duration-300 group-hover:scale-110">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-xl font-extrabold text-slate-900">100+</div>
+<div class="text-xs text-slate-500 font-medium">Projects Completed</div>
+</div>
+</div>
+<div class="flex items-center space-x-3 group cursor-default">
+<div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center text-[#FF5400] shrink-0 transition-transform duration-300 group-hover:scale-110">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-xl font-extrabold text-slate-900">50+</div>
+<div class="text-xs text-slate-500 font-medium">Happy Clients</div>
+</div>
+</div>
+<div class="flex items-center space-x-3 group cursor-default">
+<div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center text-[#FF5400] shrink-0 transition-transform duration-300 group-hover:scale-110">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-xl font-extrabold text-slate-900">5+</div>
+<div class="text-xs text-slate-500 font-medium">Years of Exp.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Hero Right Mockup & Handwritten Note -->
+<div class="lg:col-span-6 relative flex justify-center items-center">
+<!-- Background Glow Circle with pulse animation -->
+<div class="absolute -right-10 -top-10 w-80 h-80 bg-orange-100 rounded-full blur-3xl opacity-60 pointer-events-none hero-glow-pulse"></div>
+<!-- Handwritten Element -->
+<div class="absolute -top-4 right-6 sm:right-12 z-20 text-[#FF5400] font-handwriting text-2xl sm:text-3xl rotate-6 flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-default select-none">
+<span class="">Ideas</span>
+<span class="text-xl -mt-1 font-bold">→</span>
+<span class="text-xl font-extrabold tracking-wide uppercase">Digital Reality</span>
+</div>
+<!-- Main Isometric/Perspective Visual Composition with ambient loop -->
+<div class="relative w-full max-w-lg flex items-center justify-center hero-mockup-animate hero-floating-render" style="mix-blend-mode: multiply; mask-image: radial-gradient(rgb(0, 0, 0) 55%, rgba(0, 0, 0, 0) 85%); border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; box-shadow: none !important; outline: none !important; filter: contrast(1.15) brightness(1.05);"><img loading="eager" decoding="sync" fetchpriority="high" alt="Isolated 3D render of a sleek dark metallic laptop and upright floating smartphone displaying creative agency portfolio websites" class="relative z-10 w-full h-auto object-contain drop-shadow-2xl transition-transform duration-500 hover:scale-105" src="/images/work_3d_hero_nobg.webp"/></div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: PortfolioFilterSection -->
+<section class="pb-6" data-purpose="portfolio-filters">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Filter Tabs -->
+<div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+<button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-[#FF5400] text-white shadow-md shadow-orange-500/20 hover:bg-[#e04a00] hover:scale-105 active:scale-95" data-filter="all">
+            All
+          </button>
+<button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 hover:scale-105 active:scale-95" data-filter="website">
+            Websites
+          </button>
+<button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 hover:scale-105 active:scale-95" data-filter="app">
+            Apps
+          </button>
+<button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 hover:scale-105 active:scale-95" data-filter="ai">
+            AI
+          </button>
+<button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 hover:scale-105 active:scale-95" data-filter="marketing">
+            Marketing
+          </button>
+</div>
+</div>
+</section>
+<!-- END: PortfolioFilterSection -->
+<!-- BEGIN: PortfolioGrid -->
+<section class="py-8 pb-20" data-purpose="portfolio-gallery">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="portfolio-grid">
+<!-- Card 1: HealthCare Plus (Website) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="website" data-project-id="healthcare-plus">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="HealthCare Plus 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_10951979.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">Website</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">HealthCare Plus</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  Modern healthcare website with appointment booking and online consultation features.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">Web Development</span>
+</div>
+</div>
+</article>
+<!-- Card 2: FitTrack (App) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="app" data-project-id="fittrack">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="FitTrack 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_faadfea4.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">App</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">FitTrack</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  Fitness and wellness mobile app with personalized workout plans and progress tracking.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">App Development</span>
+</div>
+</div>
+</article>
+<!-- Card 3: SmartSupport AI (AI) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="ai" data-project-id="smartsupport-ai">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="SmartSupport AI 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_36f4c086.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">AI</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">SmartSupport AI</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  AI chatbot integrated into website for 24/7 customer support and lead capture.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">AI Integration</span>
+</div>
+</div>
+</article>
+<!-- Card 4: UrbanStyle (Website) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="website" data-project-id="urbanstyle">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="UrbanStyle 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_d31cd71f.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">Website</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">UrbanStyle</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  Ecommerce website with seamless shopping experience and secure payments.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">Web Development</span>
+</div>
+</div>
+</article>
+<!-- Card 5: LocalBizz (Marketing) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="marketing" data-project-id="localbizz">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="LocalBizz 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_17b61040.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">Marketing</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">LocalBizz</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  Complete digital marketing campaign (SEO + Ads) for local business growth.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">SEO / Google Ads / Meta Ads</span>
+</div>
+</div>
+</article>
+<!-- Card 6: FoodieHub (App) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="app" data-project-id="foodiehub">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="FoodieHub 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_b2c90b54.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">App</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">FoodieHub</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  Food delivery app with real-time tracking and multiple payment options.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">App Development</span>
+</div>
+</div>
+</article>
+<!-- Card 7: NextGen Solutions (Website) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="website" data-project-id="nextgen-solutions">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="NextGen Solutions 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_b88cbd94.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">Website</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">NextGen Solutions</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  Corporate website with clean design and professional brand identity.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">Web Development</span>
+</div>
+</div>
+</article>
+<!-- Card 8: AutoFlow (AI) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="ai" data-project-id="autoflow">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="AutoFlow 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_971988d5.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">AI</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">AutoFlow</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  AI automation system to handle repetitive tasks and improve workflow efficiency.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">AI Automation</span>
+</div>
+</div>
+</article>
+<!-- Card 9: Prime Motors (Marketing) -->
+<article class="portfolio-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col group cursor-pointer" data-category="marketing" data-project-id="prime-motors">
+<div class="relative h-48 overflow-hidden"><img loading="lazy" decoding="async" alt="Prime Motors 3D Mockup" class="project-thumb w-full h-48 object-cover rounded-t-xl transition-transform duration-500" src="/images/img_07cda6e0.webp"/><span class="absolute top-4 right-4 bg-orange-100/90 text-orange-700 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10 shadow-xs">Marketing</span></div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF5400] transition-colors duration-200">Prime Motors</h3>
+<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  Google Business Profile optimization with local SEO and review management.
+                </p>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+<button class="inline-flex items-center text-[#FF5400] group/link hover:underline focus:outline-none" type="button">
+                  View Case Study <span class="ml-1 case-study-arrow">→</span>
+</button>
+<span class="text-slate-400 font-normal">Google Business Profile</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: PortfolioGrid -->
+<!-- BEGIN: WorkTogetherBanner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20" data-purpose="cta-banner">
+<div class="bg-[#0B0F17] rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden border border-slate-800 shadow-2xl transition-all duration-300 hover:border-slate-700">
+<!-- Ambient decorative shapes -->
+<div class="absolute -left-20 -bottom-20 w-72 h-72 bg-[#FF5400] opacity-10 blur-3xl rounded-full pointer-events-none hero-glow-pulse"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left CTA Text -->
+<div class="lg:col-span-6 space-y-3">
+<span class="text-xs font-bold tracking-widest text-[#FF5400] uppercase">LET'S WORK TOGETHER</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Have a <span class="text-[#FF5400]">Project</span> in Mind?
+            </h2>
+<p class="text-sm text-slate-400 max-w-md font-normal leading-relaxed">
+              Tell us about your idea and we'll create a custom solution tailored to your business goals.
+            </p>
+</div>
+<!-- Center Action Button -->
+<div class="lg:col-span-3 flex lg:justify-center">
+<a class="group inline-flex items-center px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-[#FF5400] hover:bg-[#e04a00] hover:shadow-xl hover:shadow-orange-500/25 transition-all duration-200 hover:scale-[1.02] active:scale-95 shadow-lg shadow-orange-500/20" href="#contact">
+              Start Your Project
+              <span class="ml-2 transition-transform duration-200 group-hover:translate-x-1">→</span>
+</a>
+</div>
+<!-- Right Feature Bullets -->
+<div class="lg:col-span-3 space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-800 pt-6 lg:pt-0 lg:pl-8">
+<div class="flex items-center space-x-3 text-sm text-slate-200 group cursor-default transition-transform duration-200 hover:translate-x-1">
+<div class="w-6 h-6 rounded-md bg-orange-500/10 text-[#FF5400] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[#FF5400] group-hover:text-white">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium group-hover:text-white transition-colors duration-200">Free Consultation</span>
+</div>
+<div class="flex items-center space-x-3 text-sm text-slate-200 group cursor-default transition-transform duration-200 hover:translate-x-1">
+<div class="w-6 h-6 rounded-md bg-orange-500/10 text-[#FF5400] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[#FF5400] group-hover:text-white">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium group-hover:text-white transition-colors duration-200">Custom Solutions</span>
+</div>
+<div class="flex items-center space-x-3 text-sm text-slate-200 group cursor-default transition-transform duration-200 hover:translate-x-1">
+<div class="w-6 h-6 rounded-md bg-orange-500/10 text-[#FF5400] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[#FF5400] group-hover:text-white">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium group-hover:text-white transition-colors duration-200">Ongoing Support</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: WorkTogetherBanner -->
+<!-- BEGIN: ImpactStats -->
+<section class="py-14 bg-gradient-to-b from-white to-slate-50 border-t border-slate-100" data-purpose="impact-metrics">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Heading -->
+<div class="lg:col-span-4 space-y-2">
+<span class="text-xs font-bold text-[#FF5400] tracking-wider uppercase">— OUR IMPACT</span>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950">
+              Numbers That <br/>Speak for <span class="text-[#FF5400]">Themselves.</span>
+</h2>
+</div>
+<!-- 4 Stat Counters -->
+<div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-4">
+<!-- Stat 1 -->
+<div class="flex flex-col group cursor-default">
+<div class="w-8 h-8 rounded-full bg-orange-50 text-[#FF5400] flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="text-3xl font-extrabold text-slate-900 tracking-tight transition-colors duration-200 group-hover:text-[#FF5400]">100+</span>
+<span class="text-xs text-slate-500 font-medium mt-0.5">Projects Completed</span>
+</div>
+<!-- Stat 2 -->
+<div class="flex flex-col group cursor-default">
+<div class="w-8 h-8 rounded-full bg-orange-50 text-[#FF5400] flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="text-3xl font-extrabold text-slate-900 tracking-tight transition-colors duration-200 group-hover:text-[#FF5400]">50+</span>
+<span class="text-xs text-slate-500 font-medium mt-0.5">Happy Clients</span>
+</div>
+<!-- Stat 3 -->
+<div class="flex flex-col group cursor-default">
+<div class="w-8 h-8 rounded-full bg-orange-50 text-[#FF5400] flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="text-3xl font-extrabold text-slate-900 tracking-tight transition-colors duration-200 group-hover:text-[#FF5400]">5+</span>
+<span class="text-xs text-slate-500 font-medium mt-0.5">Years of Experience</span>
+</div>
+<!-- Stat 4 -->
+<div class="flex flex-col group cursor-default">
+<div class="w-8 h-8 rounded-full bg-orange-50 text-[#FF5400] flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="text-3xl font-extrabold text-slate-900 tracking-tight transition-colors duration-200 group-hover:text-[#FF5400]">98%</span>
+<span class="text-xs text-slate-500 font-medium mt-0.5">Client Satisfaction</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ImpactStats -->
+</main>
+<!-- BEGIN: MainFooter -->
+<Footer />
+<!-- END: MainFooter -->
+<!-- BEGIN: CaseStudyModal -->
+<div aria-labelledby="modal-project-title" aria-modal="true" class="modal-hidden fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/60 backdrop-blur-md overflow-y-auto" id="case-study-modal" role="dialog">
+<!-- Modal Dialog Container -->
+<div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden my-auto max-h-[92vh] flex flex-col" id="case-study-modal-container">
+<!-- Header Banner & Top Bar -->
+<div class="relative bg-gradient-to-r from-slate-900 via-[#111622] to-slate-900 px-6 sm:px-8 py-5 border-b border-slate-800/80 flex items-center justify-between shrink-0">
+<div class="flex items-center space-x-3">
+<span class="bg-[#FF5400] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm" id="modal-category-badge">
+          Website
+        </span>
+<span class="text-xs sm:text-sm font-medium text-slate-300" id="modal-project-client">
+          Client Case Study
+        </span>
+</div>
+<!-- Close Button with glowing hover ring -->
+<button aria-label="Close modal" class="w-9 h-9 rounded-full bg-slate-800/80 hover:bg-[#FF5400] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none shadow-sm group" id="modal-close-btn" type="button">
+<svg class="w-5 h-5 transition-transform duration-200 group-hover:rotate-90" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</div>
+<!-- Scrollable Body Content -->
+<div class="overflow-y-auto p-6 sm:p-8 space-y-8 custom-scrollbar">
+<!-- Title & Executive Overview -->
+<div>
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight leading-tight" id="modal-project-title">
+          HealthCare Plus
+        </h2>
+<p class="text-sm sm:text-base text-slate-600 mt-2 font-normal leading-relaxed" id="modal-project-tagline">
+          Modern healthcare website with appointment booking and online consultation features.
+        </p>
+</div>
+<!-- Hero Mockup Display with Glassmorphism Border -->
+<div class="relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-inner group">
+<img loading="lazy" decoding="async" alt="Project Showcase" class="w-full max-h-80 sm:max-h-96 object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]" id="modal-project-image" src=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+</div>
+<!-- Impact Metrics Row (3 dynamic stat cards) -->
+<div>
+<div class="text-xs font-bold text-[#FF5400] tracking-wider uppercase mb-3 flex items-center">
+<span class="w-2 h-2 rounded-full bg-[#FF5400] mr-2 animate-pulse"></span>
+          Key Results &amp; Business Impact
+        </div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4" id="modal-stats-grid">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Challenge & Solution Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50/80 p-5 sm:p-6 rounded-2xl border border-slate-100">
+<div>
+<h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center">
+<svg class="w-4 h-4 text-[#FF5400] mr-1.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            The Challenge
+          </h4>
+<p class="text-xs sm:text-sm text-slate-600 leading-relaxed" id="modal-challenge-text">
+            The client struggled with outdated scheduling tools, heavy customer bounce rates, and manual administrative overhead for bookings.
+          </p>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center">
+<svg class="w-4 h-4 text-emerald-600 mr-1.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Our Solution
+          </h4>
+<p class="text-xs sm:text-sm text-slate-600 leading-relaxed" id="modal-solution-text">
+            Engineered a custom high-performance web platform featuring live patient calendar syncing, WebRTC encrypted video consults, and automated reminders.
+          </p>
+</div>
+</div>
+<!-- Tech Stack Badges -->
+<div>
+<h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Technologies &amp; Architecture</h4>
+<div class="flex flex-wrap gap-2" id="modal-tech-stack">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Testimonial Quote -->
+<div class="relative bg-gradient-to-r from-orange-50/60 to-slate-50 p-5 sm:p-6 rounded-2xl border border-orange-100 flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-[#FF5400] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm" id="modal-author-avatar">
+          HP
+        </div>
+<div>
+<p class="text-xs sm:text-sm italic text-slate-700 leading-relaxed" id="modal-quote-text">
+            "Nexus completely revolutionized how our users experience our platform. The performance gains and user feedback have been truly extraordinary."
+          </p>
+<div class="mt-2 text-xs font-semibold text-slate-900" id="modal-quote-author">
+            Dr. Sarah Evans — Clinical Director
+          </div>
+</div>
+</div>
+</div>
+<!-- Modal Footer CTA Actions -->
+<div class="bg-slate-50 px-6 sm:px-8 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+<span class="text-xs text-slate-500 font-medium hidden sm:inline-block">Ready to achieve similar results?</span>
+<div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+<button class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors duration-200" id="modal-dismiss-btn" type="button">
+          Back to Work
+        </button>
+<a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#FF5400] hover:bg-[#e04a00] hover:shadow-lg hover:shadow-orange-500/25 transition-all duration-200 shadow-md" href="#contact" id="modal-cta-primary">
+          Request Similar Project <span class="ml-1.5">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- END: CaseStudyModal -->
+<!-- BEGIN: FilterInteractivityScript -->
+<script is:inline data-purpose="portfolio-filtering">
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const portfolioCards = document.querySelectorAll('#portfolio-grid article');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filterValue = button.getAttribute('data-filter');
+
+          // Update active button state
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-[#FF5400]', 'text-white', 'shadow-md', 'shadow-orange-500/20');
+            btn.classList.add('bg-slate-100', 'text-slate-600');
+          });
+
+          button.classList.remove('bg-slate-100', 'text-slate-600');
+          button.classList.add('bg-[#FF5400]', 'text-white', 'shadow-md', 'shadow-orange-500/20');
+
+          // Filter card items with subtle opacity fade transition
+          portfolioCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (filterValue === 'all' || cardCategory === filterValue) {
+              card.style.display = 'flex';
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(10px)';
+              setTimeout(() => {
+                card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              }, 30);
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+<!-- END: FilterInteractivityScript -->
+<!-- BEGIN: CaseStudyModalScript -->
+<script is:inline data-purpose="case-study-modal-logic">
+  document.addEventListener('DOMContentLoaded', () => {
+    // Complete project database for all 9 projects
+    const caseStudiesData = {
+      'healthcare-plus': {
+        title: 'HealthCare Plus',
+        category: 'Website',
+        client: 'HealthCare Plus Network',
+        tagline: 'Modern healthcare website with appointment booking and encrypted online consultation features.',
+        image: '/images/img_10951979.webp',
+        stats: [
+          { label: 'Patient Bookings', value: '+145%' },
+          { label: 'Wait Time Reduction', value: '42%' },
+          { label: 'Patient Rating', value: '99.2%' }
+        ],
+        challenge: 'A fragmented booking system with high patient drop-off and cumbersome administrative triage across clinics.',
+        solution: 'Built an end-to-end HIPAA-conscious telemedicine portal offering synchronous video calls, fast booking slots, and automated SMS reminders.',
+        tech: ['React.js', 'Node.js', 'WebRTC', 'Tailwind CSS', 'PostgreSQL', 'Stripe Health'],
+        quote: '"Nexus delivered far beyond expectations. Our bookings doubled in the first quarter alone, and both patients and doctors love the simplicity."',
+        author: 'Dr. Sarah Evans — Clinical Operations Director',
+        initials: 'SE'
+      },
+      'fittrack': {
+        title: 'FitTrack',
+        category: 'App',
+        client: 'FitTrack Global',
+        tagline: 'Fitness and wellness mobile app with personalized workout plans and progress tracking.',
+        image: '/images/img_faadfea4.webp',
+        stats: [
+          { label: 'App Store Rating', value: '4.9 ★' },
+          { label: 'Active Daily Users', value: '80k+' },
+          { label: 'User Retention (30d)', value: '74%' }
+        ],
+        challenge: 'Fitness enthusiasts needed an intuitive, distraction-free tool to monitor macro-nutrition and strength progression with offline reliability.',
+        solution: 'Engineered a cross-platform Flutter application with Apple HealthKit & Google Fit sync, dynamic meal planners, and gamified streak achievements.',
+        tech: ['Flutter', 'Firebase', 'HealthKit API', 'Google Fit', 'Cloud Functions'],
+        quote: '"The user experience Nexus built is buttery smooth. We hit top 10 in health app charts within 45 days of launch!"',
+        author: 'Marcus Vance — Co-founder & Product Lead',
+        initials: 'MV'
+      },
+      'smartsupport-ai': {
+        title: 'SmartSupport AI',
+        category: 'AI',
+        client: 'FinTech Dynamics',
+        tagline: 'AI chatbot integrated into website for 24/7 customer support and instant lead capture.',
+        image: '/images/img_36f4c086.webp',
+        stats: [
+          { label: 'Cost Reduction', value: '68%' },
+          { label: 'First Response Time', value: '< 2 sec' },
+          { label: 'Lead Capture Rate', value: '+3.4x' }
+        ],
+        challenge: 'Support ticket backlogs during off-hours led to lost sales and frustrated inquiries on high-ticket financial services.',
+        solution: 'Deployed a custom RAG-powered vector AI agent trained on internal knowledge bases to resolve queries instantly and qualify inbound sales prospects.',
+        tech: ['OpenAI GPT-4o', 'LangChain', 'Pinecone Vector DB', 'Next.js', 'Webhooks'],
+        quote: '"The bot resolves over 70% of inbound tickets without human intervention and seamlessly hands off qualified sales prospects to our team."',
+        author: 'Elena Rostova — VP of Operations',
+        initials: 'ER'
+      },
+      'urbanstyle': {
+        title: 'UrbanStyle',
+        category: 'Website',
+        client: 'UrbanStyle Apparel',
+        tagline: 'Ecommerce website with seamless shopping experience and secure multi-currency payments.',
+        image: '/images/img_d31cd71f.webp',
+        stats: [
+          { label: 'Conversion Rate', value: '+210%' },
+          { label: 'Checkout Speed', value: '0.8s' },
+          { label: 'Average Order Value', value: '+$38' }
+        ],
+        challenge: 'A sluggish legacy store suffered from 6-second page load times and extreme cart abandonment on mobile checkouts.',
+        solution: 'Constructed a headless storefront powered by Shopify Plus and Next.js, featuring instantaneous filtering, 1-click Apple Pay, and predictive inventory.',
+        tech: ['Shopify Plus', 'Next.js', 'Tailwind CSS', 'Vercel Edge', 'Algolia Search'],
+        quote: '"Our conversion rate immediately doubled after launch. Nexus created an aesthetic, high-converting digital storefront that sets us apart."',
+        author: 'Christian Blake — Founder & CEO',
+        initials: 'CB'
+      },
+      'localbizz': {
+        title: 'LocalBizz',
+        category: 'Marketing',
+        client: 'Metropolitan Services Group',
+        tagline: 'Complete digital marketing campaign (SEO + Ads) driving sustainable local business growth.',
+        image: '/images/img_17b61040.webp',
+        stats: [
+          { label: 'Return on Ad Spend', value: '4.8x ROAS' },
+          { label: 'Inbound Leads', value: '+320%' },
+          { label: 'Customer CPA', value: '-54%' }
+        ],
+        challenge: 'High cost-per-click ads with zero geo-targeted landing page relevance resulted in wasted marketing budget.',
+        solution: 'Revamped the entire funnel with hyper-localized landing pages, keyword clustering, Google Ads Smart Bidding, and targeted Meta retargeting.',
+        tech: ['Google Ads', 'Meta Pixel', 'Google Tag Manager', 'GEO Landing Pages', 'Looker Studio'],
+        quote: '"We went from struggling for weekly inquiries to having our field crews booked solid 3 weeks in advance."',
+        author: 'David Miller — Managing Director',
+        initials: 'DM'
+      },
+      'foodiehub': {
+        title: 'FoodieHub',
+        category: 'App',
+        client: 'FoodieHub Logistics',
+        tagline: 'Food delivery app with real-time tracking, merchant portal, and multiple payment options.',
+        image: '/images/img_b2c90b54.webp',
+        stats: [
+          { label: 'Avg Delivery Time', value: '22 min' },
+          { label: 'Active Restaurant Hubs', value: '350+' },
+          { label: 'Monthly Orders', value: '140K+' }
+        ],
+        challenge: 'Lagging driver location pings caused inaccurate delivery ETAs, customer cancellations, and cold food complaints.',
+        solution: 'Developed a custom real-time dispatch engine using WebSockets, automated courier routing algorithms, and a customer tracking interface.',
+        tech: ['React Native', 'Node.js', 'Socket.io', 'Google Maps API', 'Stripe Connect', 'Redis'],
+        quote: '"The real-time driver tracking transformed our customer trust and helped us scale to 4 new cities within 6 months."',
+        author: 'Priya Patel — Head of Product',
+        initials: 'PP'
+      },
+      'nextgen-solutions': {
+        title: 'NextGen Solutions',
+        category: 'Website',
+        client: 'NextGen Enterprises',
+        tagline: 'Corporate website with clean design, investor portal, and modern professional brand identity.',
+        image: '/images/img_b88cbd94.webp',
+        stats: [
+          { label: 'Enterprise Inquiries', value: '+180%' },
+          { label: 'Average Session Time', value: '+3.2 min' },
+          { label: 'Lighthouse Score', value: '99/100' }
+        ],
+        challenge: 'A generic legacy site failed to convey enterprise-grade credibility, hindering multimillion-dollar B2B deals.',
+        solution: 'Architected a cutting-edge corporate showcase with 3D product visualizers, interactive product calculators, and headless CMS content syndication.',
+        tech: ['Next.js 14', 'Tailwind CSS', 'Sanity CMS', 'Framer Motion', 'AWS CloudFront'],
+        quote: '"Our enterprise sales cycle sped up noticeably because prospects now see our technological leadership immediately."',
+        author: 'Arthur Pendelton — Chief Commercial Officer',
+        initials: 'AP'
+      },
+      'autoflow': {
+        title: 'AutoFlow',
+        category: 'AI',
+        client: 'Apex Logistics Global',
+        tagline: 'AI automation system to handle repetitive invoice audits, vendor approvals, and workflow pipelines.',
+        image: '/images/img_971988d5.webp',
+        stats: [
+          { label: 'Weekly Hours Saved', value: '25+ hrs' },
+          { label: 'Data Accuracy Rate', value: '99.8%' },
+          { label: 'ROI Payback Period', value: '< 60 days' },
+        ],
+        challenge: 'Staff were spending dozens of hours each week manually keying data across billing PDFs and back-office ERP software.',
+        solution: 'Built intelligent OCR vision pipelines and LLM-powered validation agents that classify invoices, check line items, and route approvals.',
+        tech: ['Python', 'OpenAI Vision', 'LangChain', 'FastAPI', 'Make / Zapier Webhooks'],
+        quote: '"AutoFlow eradicated human data entry errors entirely. It is by far the highest ROI digital tool our company has introduced."',
+        author: 'Rachel Sterling — Operations Director',
+        initials: 'RS'
+      },
+      'prime-motors': {
+        title: 'Prime Motors',
+        category: 'Marketing',
+        client: 'Prime Motors Auto Dealership',
+        tagline: 'Google Business Profile optimization with local SEO, geo-reputation management, and call tracking.',
+        image: '/images/img_07cda6e0.webp',
+        stats: [
+          { label: 'Phone Call Leads', value: '+340%' },
+          { label: 'Local Map Pack Rank', value: '#1 in City' },
+          { label: 'Direction Requests', value: '+285%' }
+        ],
+        challenge: 'The dealership was missing from top local search results, forfeiting buyers to regional competitors just miles away.',
+        solution: 'Engineered a comprehensive local authority strategy: citation cleaning, automated SMS review invites, Geo-targeted content, and Google Maps ranking.',
+        tech: ['Google Business Profile', 'Local SEO Schema', 'Review Engine', 'CallRail Tracking'],
+        quote: '"Within 90 days, we became the undisputed #1 ranked auto dealer on Google Maps in our metropolitan area."',
+        author: 'George Harrison — General Sales Manager',
+        initials: 'GH'
+      }
+    };
+
+    const modal = document.getElementById('case-study-modal');
+    const closeBtn = document.getElementById('modal-close-btn');
+    const dismissBtn = document.getElementById('modal-dismiss-btn');
+    let lastActiveElement = null;
+
+    // Open Modal function
+    function openCaseStudy(projectId) {
+      const data = caseStudiesData[projectId];
+      if (!data) return;
+
+      lastActiveElement = document.activeElement;
+
+      // Populate elements
+      document.getElementById('modal-project-title').textContent = data.title;
+      document.getElementById('modal-project-tagline').textContent = data.tagline;
+      document.getElementById('modal-category-badge').textContent = data.category;
+      document.getElementById('modal-project-client').textContent = data.client;
+      document.getElementById('modal-project-image').src = data.image;
+      document.getElementById('modal-project-image').alt = data.title;
+      document.getElementById('modal-challenge-text').textContent = data.challenge;
+      document.getElementById('modal-solution-text').textContent = data.solution;
+      document.getElementById('modal-quote-text').textContent = data.quote;
+      document.getElementById('modal-quote-author').textContent = data.author;
+      document.getElementById('modal-author-avatar').textContent = data.initials;
+
+      // Stats
+      const statsGrid = document.getElementById('modal-stats-grid');
+      statsGrid.innerHTML = data.stats.map(s => `
+        <div class="bg-orange-50/70 p-4 rounded-xl border border-orange-100/80 flex flex-col">
+          <span class="text-2xl sm:text-3xl font-extrabold text-[#FF5400] tracking-tight">${s.value}</span>
+          <span class="text-xs text-slate-600 font-medium mt-0.5">${s.label}</span>
+        </div>
+      `).join('');
+
+      // Tech Stack
+      const techStack = document.getElementById('modal-tech-stack');
+      techStack.innerHTML = data.tech.map(t => `
+        <span class="px-3 py-1 bg-slate-100 hover:bg-orange-50 hover:text-[#FF5400] text-slate-700 rounded-full text-xs font-semibold border border-slate-200 transition-colors duration-200 cursor-default">
+          ${t}
+        </span>
+      `).join('');
+
+      // Display Modal
+      modal.classList.remove('modal-hidden');
+      modal.classList.add('modal-visible');
+      document.body.classList.add('overflow-hidden');
+
+      // Focus close button for accessibility
+      setTimeout(() => {
+        closeBtn.focus();
+      }, 50);
+    }
+
+    // Close Modal function
+    function closeCaseStudy() {
+      modal.classList.remove('modal-visible');
+      modal.classList.add('modal-hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (lastActiveElement) {
+        lastActiveElement.focus();
+      }
+    }
+
+    // Card click events
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+    portfolioCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        const projectId = card.getAttribute('data-project-id');
+        if (projectId) {
+          openCaseStudy(projectId);
+        }
+      });
+    });
+
+    // Close on buttons
+    closeBtn.addEventListener('click', closeCaseStudy);
+    dismissBtn.addEventListener('click', closeCaseStudy);
+
+    // Close on outside backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeCaseStudy();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('modal-visible')) {
+        closeCaseStudy();
+      }
+    });
+
+    // Handle internal CTA link
+    const ctaPrimary = document.getElementById('modal-cta-primary');
+    ctaPrimary.addEventListener('click', () => {
+      closeCaseStudy();
+    });
+  });
+</script>
+<!-- END: CaseStudyModalScript -->
+</body></html>
